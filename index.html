@@ -692,9 +692,162 @@
       .radio-tabs { grid-template-columns: 1fr; }
       .preview-frame { height: 380px; }
     }
+
+    /* ===== Scholarly redesign ===== */
+    :root{--serif:'Playfair Display','Noto Naskh Arabic',serif;--reader-size:1.06rem;--radius-sm:10px;--radius-md:18px;--radius-lg:24px;
+      --shadow-sm:0 2px 10px rgba(6,45,32,.07);--shadow-md:0 16px 38px rgba(6,45,32,.14);--shadow-lg:0 30px 70px rgba(3,24,17,.35)}
+    [data-theme="light"]{--bg:#f7f4ec;--bg-alt:#efeadd;--surface:#fffdf8;--border:#e4dcc8;--text:#17241e;--text-muted:#5b6861;--heading:#0c3d2c}
+    [data-theme="grey"]{--heading:#0f3a2c}
+    [data-theme="dark"]{--bg:#08120f;--surface:#101e19;--bg-alt:#172a23;--border:#243d33;--heading:#f1e3b0}
+    html{font-size:100%}
+    html[data-size="s"]{font-size:92%} html[data-size="l"]{font-size:112%}
+    body{background-image:radial-gradient(1000px 420px at 85% -80px,rgba(201,162,39,.10),transparent 70%)}
+    html[lang="ps"] body,html[lang="fa"] body{font-family:'Noto Naskh Arabic','Amiri',serif}
+    html[lang="ps"] .display-title,html[lang="fa"] .display-title{font-family:'Amiri','Noto Naskh Arabic',serif}
+    h1,h2,h3{letter-spacing:-.005em}
+    .card h2,.section-title,.article-card-title,.modal-header h3{font-family:var(--serif);color:var(--heading)}
+    a:hover{text-decoration:none}
+    :focus-visible{outline:3px solid var(--gold-500);outline-offset:2px}
+
+    .inst-header{position:relative;overflow:hidden;border-bottom:0;padding:18px 0;background:linear-gradient(120deg,#05231a,#0d4a35 60%,#0a3527)}
+    .inst-header::before,.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23e8c95a' stroke-width='1'%3E%3Cpath d='M16 16h32v32H16zM32 9l23 23-23 23L9 32zM0 32h9M55 32h9M32 0v9M32 55v9'/%3E%3C/svg%3E")}
+    .inst-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#e8c95a,transparent)}
+    .inst-top{position:relative;flex-wrap:nowrap}
+    .emblem{width:62px;height:62px;box-shadow:0 0 0 5px rgba(232,201,90,.14)}
+    .brand-title{font-size:1.55rem}
+    .menu-btn{flex-shrink:0;width:46px;height:46px;border-radius:14px;border:1px solid rgba(232,201,90,.45);background:rgba(255,255,255,.07);cursor:pointer;display:grid;place-content:center;gap:5px}
+    .menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:#f3dc8a}
+
+    .navbar{background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+    .nav-inner{flex-wrap:nowrap}
+    .nav-links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+    .nav-links::-webkit-scrollbar{display:none}
+    .nav-btn{white-space:nowrap;border-radius:999px;padding:8px 15px}
+    .nav-btn.active{background:linear-gradient(135deg,#0d4a35,#17694d);box-shadow:0 4px 12px rgba(13,74,53,.28)}
+    .nav-auth{flex-shrink:0}
+    #readProgress{position:fixed;top:0;left:0;height:3px;width:0;background:#e8c95a;z-index:60}
+
+    .btn{border-radius:999px;padding:10px 19px}
+    .btn:active:not(:disabled){transform:scale(.97)}
+    .btn-primary{background:linear-gradient(135deg,#0d4a35,#1a6e50)}
+    .btn-gold{background:linear-gradient(135deg,#f0d573,#c9a227)}
+    .btn-sm{padding:7px 13px}
+
+    .hero{position:relative;overflow:hidden;display:block;text-align:center;padding:52px 24px 42px;border:0;color:#fff;
+      background:radial-gradient(circle at 50% -10%,#1d7454,#0b3b2a 55%,#05231a);box-shadow:var(--shadow-md)}
+    .hero>*{position:relative}
+    .hero .kicker{display:inline-block;border:1px solid rgba(232,201,90,.55);color:#f3dc8a;border-radius:999px;padding:4px 16px;font-size:.78rem;font-weight:700;margin-bottom:16px}
+    .hero h2,[data-theme="dark"] .hero h2{color:#fff;font-size:clamp(1.65rem,5.2vw,2.8rem);line-height:1.3;max-width:820px;margin:0 auto 14px}
+    .hero p{color:rgba(255,255,255,.82);margin:0 auto;max-width:640px}
+    .ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:#d9b84a;margin:18px 0}
+    .ornament::before,.ornament::after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,#d9b84a)}
+    .ornament::after{transform:scaleX(-1)}
+    .hero .flex-wrap{justify-content:center}
+    .hero .btn-outline{color:#fff;border-color:rgba(255,255,255,.4)}
+    .hero .btn-outline:hover{background:rgba(255,255,255,.1)}
+
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-8px 0 30px}
+    .stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px 8px;text-align:center;box-shadow:var(--shadow-sm)}
+    .stat b{display:block;font-family:var(--serif);font-size:1.8rem;color:var(--heading);line-height:1.2}
+    .stat span{font-size:.8rem;color:var(--text-muted)}
+    .section-title{display:flex;align-items:center;gap:12px;margin:34px 0 16px;font-size:1.4rem}
+    .section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-500),transparent)}
+    html[dir="rtl"] .section-title::after{transform:scaleX(-1)}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    .step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px}
+    .step i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;transform:rotate(45deg);background:linear-gradient(135deg,#0d4a35,#1a6e50);color:#f3dc8a;font-style:normal;font-weight:700;margin-bottom:14px}
+    .step i em{transform:rotate(-45deg);font-style:normal}
+    .step h4{margin:0 0 4px;color:var(--heading)} .step p{margin:0;color:var(--text-muted);font-size:.9rem}
+    .topics{display:flex;flex-wrap:wrap;gap:9px}
+    .topic{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 15px;font-size:.86rem}
+
+    .form-control{border-radius:12px;padding:12px 15px;font-size:1rem}
+    .card{padding:26px;border-radius:var(--radius-md)}
+    .articles-grid{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+    .article-card{position:relative;overflow:hidden;padding:22px;border-radius:var(--radius-md)}
+    .article-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0d4a35,#c9a227)}
+    .article-card:hover{transform:translateY(-5px)}
+    .article-card-title{font-size:1.28rem}
+    .empty-state{border-radius:var(--radius-md);padding:48px 20px}
+    .empty-state::before{content:"❖";display:block;font-size:1.8rem;color:var(--gold-500);margin-bottom:8px}
+
+    .modal-backdrop{background:rgba(3,20,14,.68);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+    .modal{box-shadow:var(--shadow-lg);animation:fadeIn .25s ease;border-top:4px solid var(--gold-500)}
+    .modal-close{flex-shrink:0}
+    .reader-content{font-family:'Amiri','Noto Naskh Arabic',Georgia,serif;font-size:var(--reader-size);line-height:2;unicode-bidi:plaintext}
+    .article-card-title,.article-excerpt,.comment-text{unicode-bidi:plaintext}
+
+    .drawer-bg{position:fixed;inset:0;background:rgba(3,20,14,.55);opacity:0;visibility:hidden;transition:.25s;z-index:90}
+    .drawer{position:fixed;top:0;bottom:0;left:0;width:min(330px,86vw);background:var(--surface);z-index:91;overflow-y:auto;transform:translateX(-105%);visibility:hidden;transition:transform .28s ease,visibility .28s;box-shadow:var(--shadow-lg)}
+    html[dir="rtl"] .drawer{left:auto;right:0;transform:translateX(105%)}
+    body.drawer-open{overflow:hidden}
+    body.drawer-open .drawer{transform:none;visibility:visible}
+    body.drawer-open .drawer-bg{opacity:1;visibility:visible}
+    .drawer-head{background:linear-gradient(135deg,#05231a,#135a41);color:#fff;padding:22px 18px;display:flex;gap:12px;align-items:center}
+    .drawer-head>div{flex:1;min-width:0;overflow-wrap:anywhere}
+    .drawer-head small{display:block;opacity:.75}
+    .drawer-head button{background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
+    .drawer-sec{padding:12px 14px;border-bottom:1px solid var(--border)}
+    .drawer-label{font-size:.76rem;font-weight:700;color:var(--text-muted);margin:4px 4px 8px}
+    .drawer-item{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;color:var(--text);font:inherit;font-weight:600;padding:11px 10px;border-radius:12px;cursor:pointer;text-align:start}
+    .drawer-item:hover,.drawer-item.active{background:var(--bg-alt)}
+    .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--bg-alt);padding:4px;border-radius:14px;margin-bottom:10px}
+    .seg .ctrl-btn{color:var(--text);border-radius:10px;padding:8px 4px}
+    .seg .ctrl-btn:hover{background:var(--surface);color:var(--text)}
+    .seg .ctrl-btn.active{background:var(--gold-500);color:#092018}
+
+    footer{padding:34px 0 28px;background:#05231a}
+    .to-top{position:fixed;bottom:18px;inset-inline-end:18px;width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(135deg,#f0d573,#c9a227);color:#092018;font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow-md);z-index:50;display:none}
+    .to-top.show{display:block}
+
+    @media (max-width:720px){
+      .brand-title{font-size:1.25rem}.brand-hierarchy{font-size:.68rem}.brand-sub{font-size:.76rem}
+      .emblem{width:46px;height:46px}.emblem svg{width:26px;height:26px}.brand{gap:10px}
+      .nav-auth .user-chip span:not(.avatar-sm),#btnLogoutNav{display:none}
+      .nav-auth [id^="btnOpenRegister"]{display:none}
+      .stats{gap:8px}.stat b{font-size:1.4rem}
+      .card{padding:18px}
+      .modal-backdrop{padding:0;align-items:flex-end}
+      .modal{border-radius:24px 24px 0 0;max-height:93vh;padding:20px}
+      .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block;width:100%}
+      .table-wrap thead{display:none}
+      .table-wrap tr{border:1px solid var(--border);border-radius:14px;margin-bottom:12px;padding:6px 4px}
+      .table-wrap td{border:0;padding:6px 12px}
+      .table-wrap td::before{content:attr(data-label);display:block;font-size:.72rem;color:var(--text-muted)}
+    }
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    @media print{body>*:not(#readerModal){display:none!important}#readerModal{position:static;background:none}.modal{max-height:none;box-shadow:none}#readerModal button,#commentForm{display:none!important}}
   </style>
 </head>
 <body>
+
+  <div id="readProgress"></div>
+  <div class="drawer-bg" id="drawerBg"></div>
+  <aside class="drawer" id="drawer" aria-label="Menu">
+    <div class="drawer-head" id="drawerUser"></div>
+    <div class="drawer-sec">
+          <button type="button" class="drawer-item" data-drawer-view="home"><span aria-hidden="true">🏠</span><span data-i18n="navHome">Home</span></button>
+          <button type="button" class="drawer-item" data-drawer-view="submit"><span aria-hidden="true">✍️</span><span data-i18n="navSubmit">Submit Article</span></button>
+          <button type="button" class="drawer-item" data-drawer-view="my-articles"><span aria-hidden="true">📚</span><span data-i18n="navMyArticles">My Articles</span></button>
+          <button type="button" class="drawer-item" data-drawer-view="about"><span aria-hidden="true">🏛️</span><span data-i18n="navAbout">About the Journal</span></button>
+          <button type="button" class="drawer-item" data-drawer-view="admin" id="drawerAdmin"><span aria-hidden="true">🛡️</span><span data-i18n="navAdmin">Admin Dashboard</span></button>
+    </div>
+    <div class="drawer-sec">
+          <button type="button" class="drawer-item" data-drawer-view="profile"><span aria-hidden="true">👤</span><span data-i18n="navProfile">Profile</span></button>
+      <button type="button" class="drawer-item" id="drawerPassword"><span aria-hidden="true">🔑</span><span data-i18n="changePassword">Change Password</span></button>
+    </div>
+    <div class="drawer-sec">
+      <div class="drawer-label" data-i18n="settings">Settings</div>
+      <div class="drawer-label" data-i18n="language">Language</div>
+      <div class="seg"><button type="button" class="ctrl-btn" data-lang="en">EN</button><button type="button" class="ctrl-btn" data-lang="ps">پښتو</button><button type="button" class="ctrl-btn" data-lang="fa">دری</button></div>
+      <div class="drawer-label" data-i18n="appearance">Appearance</div>
+      <div class="seg"><button type="button" class="ctrl-btn" data-theme-btn="light" data-i18n="themeLight">Light</button><button type="button" class="ctrl-btn" data-theme-btn="grey" data-i18n="themeGrey">Grey</button><button type="button" class="ctrl-btn" data-theme-btn="dark" data-i18n="themeDark">Dark</button></div>
+      <div class="drawer-label" data-i18n="textSize">Text size</div>
+      <div class="seg"><button type="button" class="ctrl-btn" data-size-btn="s">A−</button><button type="button" class="ctrl-btn" data-size-btn="m">A</button><button type="button" class="ctrl-btn" data-size-btn="l">A+</button></div>
+    </div>
+    <div class="drawer-sec" id="drawerAuth"></div>
+  </aside>
 
   <!-- Institutional Header -->
   <header class="inst-header">
@@ -711,20 +864,7 @@
           </div>
         </div>
 
-        <div class="header-controls">
-          <!-- Language Switcher -->
-          <div class="ctrl-group" role="group" aria-label="Language">
-            <button type="button" class="ctrl-btn" data-lang="en">EN</button>
-            <button type="button" class="ctrl-btn" data-lang="ps">پښتو</button>
-            <button type="button" class="ctrl-btn" data-lang="fa">دری</button>
-          </div>
-          <!-- Theme Switcher -->
-          <div class="ctrl-group" role="group" aria-label="Theme">
-            <button type="button" class="ctrl-btn" data-theme-btn="light" data-i18n="themeLight">Light</button>
-            <button type="button" class="ctrl-btn" data-theme-btn="grey" data-i18n="themeGrey">Grey</button>
-            <button type="button" class="ctrl-btn" data-theme-btn="dark" data-i18n="themeDark">Dark</button>
-          </div>
-        </div>
+        <button type="button" class="menu-btn" id="btnMenu" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -758,16 +898,23 @@
     <!-- HOME VIEW -->
     <section id="view-home" class="view active">
       <div class="hero">
-        <div>
-          <h2 class="display-title" data-i18n="heroTitle">Peer-Reviewed Research in Public Administration & Policy</h2>
-          <p data-i18n="heroSubtitle">Explore approved scholarly articles, policy analyses, and institutional research published by faculty, researchers, and scholars of Kandahar University.</p>
-        </div>
-        <div class="flex-wrap">
-          <button type="button" class="btn btn-primary" data-goto="submit" data-i18n="heroCtaSubmit">Submit an Article</button>
+        <span class="kicker" data-i18n="kicker">Academic Journal</span>
+        <h2 class="display-title" data-i18n="heroTitle">Peer-Reviewed Research in Public Administration & Policy</h2>
+        <div class="ornament" aria-hidden="true">❖</div>
+        <p data-i18n="heroSubtitle">Explore approved scholarly articles.</p>
+        <div class="flex-wrap" style="margin-top:24px;">
+          <button type="button" class="btn btn-gold" data-goto="submit" data-i18n="heroCtaSubmit">Submit an Article</button>
           <button type="button" class="btn btn-outline" data-goto="about" data-i18n="heroCtaAbout">Learn More</button>
         </div>
       </div>
 
+      <div class="stats">
+        <div class="stat"><b id="statArticles">–</b><span data-i18n="statArticles">Published articles</span></div>
+        <div class="stat"><b id="statAuthors">–</b><span data-i18n="statAuthors">Authors</span></div>
+        <div class="stat"><b>3</b><span data-i18n="statLangs">Languages</span></div>
+      </div>
+
+      <h3 class="section-title" data-i18n="latest">Latest Research</h3>
       <div class="toolbar">
         <div class="search-wrap">
           <input type="search" id="searchInput" class="form-control" data-i18n-placeholder="searchPlaceholder" placeholder="Search approved articles by title or author..." />
@@ -781,6 +928,21 @@
       </div>
 
       <div id="articlesContainer" class="articles-grid"></div>
+      <h3 class="section-title" data-i18n="howTitle">How to publish</h3>
+      <div class="steps">
+        <div class="step"><i><em>1</em></i><h4 data-i18n="step1t"></h4><p data-i18n="step1d"></p></div>
+        <div class="step"><i><em>2</em></i><h4 data-i18n="step2t"></h4><p data-i18n="step2d"></p></div>
+        <div class="step"><i><em>3</em></i><h4 data-i18n="step3t"></h4><p data-i18n="step3d"></p></div>
+      </div>
+      <h3 class="section-title" data-i18n="topicsTitle">Research areas</h3>
+      <div class="topics">
+        <span class="topic" data-i18n="topic1"></span>
+        <span class="topic" data-i18n="topic2"></span>
+        <span class="topic" data-i18n="topic3"></span>
+        <span class="topic" data-i18n="topic4"></span>
+        <span class="topic" data-i18n="topic5"></span>
+        <span class="topic" data-i18n="topic6"></span>
+      </div>
     </section>
 
     <!-- SUBMIT ARTICLE VIEW -->
@@ -912,6 +1074,13 @@
             <button type="button" class="btn btn-danger" id="btnLogoutProfile" data-i18n="btnLogout">Logout</button>
           </div>
         </form>
+        <h3 class="section-title" data-i18n="changePassword">Change Password</h3>
+        <form id="passwordForm" class="form-grid">
+          <div class="form-group"><label for="newPassword" data-i18n="newPassword">New password</label><input type="password" id="newPassword" class="form-control" minlength="8" required autocomplete="new-password" /></div>
+          <div class="form-group"><label for="newPassword2" data-i18n="repeatPassword">Repeat password</label><input type="password" id="newPassword2" class="form-control" minlength="8" required autocomplete="new-password" /></div>
+          <div id="passwordFeedback"></div>
+          <div><button type="submit" class="btn btn-primary" data-i18n="changePassword">Change Password</button></div>
+        </form>
       </div>
     </section>
   </main>
@@ -965,6 +1134,8 @@
       <div id="readerBody"></div>
     </div>
   </div>
+
+  <button type="button" class="to-top" id="toTop" aria-label="Top">↑</button>
 
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer"></div>
@@ -1260,6 +1431,10 @@
         }
       };
 
+      Object.assign(I18N.en, {"kicker": "Academic Journal", "statArticles": "Published articles", "statAuthors": "Authors", "statLangs": "Languages", "latest": "Latest Research", "howTitle": "How to publish", "step1t": "Submit", "step1d": "Create an account and send your article as text or PDF / DOCX.", "step2t": "Review", "step2d": "Journal administrators check every submission.", "step3t": "Publish", "step3d": "Approved articles appear on the home page for all readers.", "topicsTitle": "Research areas", "topic1": "Public Administration", "topic2": "Local Governance", "topic3": "Public Finance", "topic4": "Public Policy", "topic5": "Administrative Ethics", "topic6": "Institutional Reform", "settings": "Settings", "language": "Language", "appearance": "Appearance", "textSize": "Text size", "changePassword": "Change Password", "newPassword": "New password", "repeatPassword": "Repeat password", "guest": "Guest", "passwordChanged": "Password changed.", "passwordMismatch": "Passwords do not match.", "cite": "Cite", "citeCopied": "Citation copied.", "print": "Print / PDF", "minRead": "min read", "errLogin": "Wrong email or password.", "errExists": "This email is already registered. Please use Login.", "errConfirm": "Please confirm your email first.", "errRate": "Too many emails were sent. Please try again later."});
+      Object.assign(I18N.ps, {"kicker": "علمي مجله", "statArticles": "خپرې شوې مقالې", "statAuthors": "لیکوالان", "statLangs": "ژبې", "latest": "تازه څېړنې", "howTitle": "مقاله څنګه خپره کړو", "step1t": "سپارل", "step1d": "حساب جوړ کړئ او مقاله د متن یا PDF / DOCX په بڼه واستوئ.", "step2t": "کتنه", "step2d": "د مجلې مدیران هره مقاله ګوري.", "step3t": "خپرول", "step3d": "تایید شوې مقالې په کورپاڼه کې ټولو ته ښکاري.", "topicsTitle": "د څېړنې برخې", "topic1": "عامه اداره", "topic2": "ځایي حکومتولي", "topic3": "عامه مالیه", "topic4": "عامه پالیسي", "topic5": "اداري اخلاق", "topic6": "اداري اصلاحات", "settings": "تنظیمات", "language": "ژبه", "appearance": "بڼه", "textSize": "د لیکو اندازه", "changePassword": "پټنوم بدلول", "newPassword": "نوی پټنوم", "repeatPassword": "پټنوم بیا ولیکئ", "guest": "مېلمه", "passwordChanged": "پټنوم بدل شو.", "passwordMismatch": "پټنومونه سره برابر نه دي.", "cite": "حواله", "citeCopied": "حواله کاپي شوه.", "print": "چاپ / PDF", "minRead": "دقیقې لوستل", "errLogin": "ایمیل یا پټنوم غلط دی.", "errExists": "دا ایمیل مخکې ثبت دی. ننوتل وکاروئ.", "errConfirm": "لومړی خپل ایمیل تایید کړئ.", "errRate": "ډېر ایمیلونه ولېږل شول. وروسته بیا هڅه وکړئ."});
+      Object.assign(I18N.fa, {"kicker": "مجله علمی", "statArticles": "مقالات نشرشده", "statAuthors": "نویسندگان", "statLangs": "زبان‌ها", "latest": "تازه‌ترین پژوهش‌ها", "howTitle": "روند نشر مقاله", "step1t": "ارسال", "step1d": "حساب بسازید و مقاله را به شکل متن یا PDF / DOCX بفرستید.", "step2t": "بررسی", "step2d": "مدیران مجله هر مقاله را بررسی می‌کنند.", "step3t": "نشر", "step3d": "مقالات تأییدشده در صفحه اصلی برای همه نمایش داده می‌شود.", "topicsTitle": "حوزه‌های پژوهش", "topic1": "اداره عامه", "topic2": "حکومت‌داری محلی", "topic3": "مالیه عامه", "topic4": "پالیسی عامه", "topic5": "اخلاق اداری", "topic6": "اصلاحات اداری", "settings": "تنظیمات", "language": "زبان", "appearance": "ظاهر", "textSize": "اندازه متن", "changePassword": "تغییر رمز عبور", "newPassword": "رمز عبور جدید", "repeatPassword": "تکرار رمز عبور", "guest": "مهمان", "passwordChanged": "رمز عبور تغییر کرد.", "passwordMismatch": "رمزها یکسان نیستند.", "cite": "ارجاع", "citeCopied": "ارجاع کپی شد.", "print": "چاپ / PDF", "minRead": "دقیقه مطالعه", "errLogin": "ایمیل یا رمز عبور نادرست است.", "errExists": "این ایمیل قبلاً ثبت شده است. وارد شوید.", "errConfirm": "ابتدا ایمیل خود را تأیید کنید.", "errRate": "ایمیل‌های زیادی ارسال شد. بعداً دوباره تلاش کنید."});
+
       /* =====================================================================
          3. APPLICATION STATE
          ===================================================================== */
@@ -1347,6 +1522,10 @@
 
       function explainSupabaseError(err, fallbackContext = "") {
         const msg = (err && (err.message || err.error_description)) || String(err);
+        if (/invalid login credentials/i.test(msg)) return t("errLogin");
+        if (/already registered/i.test(msg)) return t("errExists");
+        if (/email not confirmed/i.test(msg)) return t("errConfirm");
+        if (/rate limit/i.test(msg)) return t("errRate");
         if (/relation .* does not exist|schema cache/i.test(msg)) {
           return `Database tables are not set up yet. Please run the provided SQL script in your Supabase SQL Editor. (${msg})`;
         }
@@ -1406,6 +1585,8 @@
           return;
         }
         state.currentView = view;
+        document.querySelectorAll("[data-drawer-view]").forEach((b) => b.classList.toggle("active", b.dataset.drawerView === view));
+        window.scrollTo({ top: 0 });
         document.querySelectorAll(".view").forEach((sec) => {
           sec.classList.toggle("active", sec.id === `view-${view}`);
         });
@@ -1494,7 +1675,86 @@
         }
       }
 
+      function renderDrawerUser() {
+        const p = state.session && state.profile;
+        document.getElementById("drawerUser").innerHTML = `
+          ${renderAvatar(p ? p.avatar_url : null, p ? p.full_name : t("guest"), "avatar-md")}
+          <div><strong>${escapeHtml(p ? p.full_name : t("guest"))}</strong><small>${escapeHtml(p ? p.email : "")}</small></div>
+          <button type="button" id="btnDrawerClose" aria-label="Close">&times;</button>`;
+        document.getElementById("btnDrawerClose").addEventListener("click", () => setDrawer(false));
+        document.getElementById("drawerAdmin").classList.toggle("hidden", !isAdmin());
+        document.getElementById("drawerPassword").classList.toggle("hidden", !p);
+        const box = document.getElementById("drawerAuth");
+        box.innerHTML = p
+          ? `<button type="button" class="drawer-item" data-auth="out">🚪 ${escapeHtml(t("btnLogout"))}</button>`
+          : `<button type="button" class="drawer-item" data-auth="login">🔓 ${escapeHtml(t("btnLogin"))}</button>
+             <button type="button" class="drawer-item" data-auth="register">📝 ${escapeHtml(t("btnRegister"))}</button>`;
+        box.querySelectorAll("[data-auth]").forEach((b) => b.addEventListener("click", () => {
+          setDrawer(false);
+          if (b.dataset.auth === "out") handleLogout(); else openAuthModal(b.dataset.auth);
+        }));
+      }
+
+      function setDrawer(open) {
+        document.body.classList.toggle("drawer-open", open);
+        document.getElementById("btnMenu").setAttribute("aria-expanded", String(open));
+      }
+
+      function applySize(size) {
+        if (!["s", "m", "l"].includes(size)) size = "m";
+        localStorage.setItem("ku_journal_size", size);
+        document.documentElement.dataset.size = size;
+        document.querySelectorAll("[data-size-btn]").forEach((b) => b.classList.toggle("active", b.dataset.sizeBtn === size));
+      }
+
+      function bindExtras() {
+        document.getElementById("btnMenu").addEventListener("click", () => setDrawer(true));
+        document.getElementById("drawerBg").addEventListener("click", () => setDrawer(false));
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawer(false); });
+        const go = (view) => {
+          setDrawer(false);
+          if (view === "profile" && !state.profile) return openAuthModal("login");
+          switchView(view);
+        };
+        document.querySelectorAll("[data-drawer-view]").forEach((b) => b.addEventListener("click", () => go(b.dataset.drawerView)));
+        document.getElementById("drawerPassword").addEventListener("click", () => {
+          go("profile");
+          document.getElementById("passwordForm").scrollIntoView();
+        });
+        document.querySelectorAll("[data-size-btn]").forEach((b) => b.addEventListener("click", () => applySize(b.dataset.sizeBtn)));
+        applySize(localStorage.getItem("ku_journal_size"));
+
+        document.getElementById("passwordForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          if (!sb || !state.session) return openAuthModal("login");
+          const out = document.getElementById("passwordFeedback");
+          const p1 = document.getElementById("newPassword").value;
+          const show = (type, msg) => { out.innerHTML = `<div class="alert alert-${type}">${escapeHtml(msg)}</div>`; };
+          if (p1 !== document.getElementById("newPassword2").value) return show("error", t("passwordMismatch"));
+          const { error } = await sb.auth.updateUser({ password: p1 });
+          if (error) return show("error", explainSupabaseError(error));
+          e.target.reset();
+          show("success", t("passwordChanged"));
+        });
+
+        const toTop = document.getElementById("toTop");
+        toTop.addEventListener("click", () => window.scrollTo({ top: 0 }));
+        window.addEventListener("scroll", () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          document.getElementById("readProgress").style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+          toTop.classList.toggle("show", window.scrollY > 500);
+        }, { passive: true });
+
+        // column labels so tables become cards on phones
+        const label = () => document.querySelectorAll(".table-wrap table").forEach((table) => {
+          const heads = [...table.querySelectorAll("th")].map((th) => th.textContent);
+          table.querySelectorAll("tbody tr").forEach((tr) => [...tr.children].forEach((td, i) => { td.dataset.label = heads[i] || ""; }));
+        });
+        new MutationObserver(label).observe(document.querySelector("main"), { childList: true, subtree: true });
+      }
+
       function updateAuthUI() {
+        renderDrawerUser();
         const navAuth = document.getElementById("navAuth");
         const navAdminBtn = document.getElementById("navAdminBtn");
         const navProfileBtn = document.getElementById("navProfileBtn");
@@ -1553,7 +1813,7 @@
             const { data, error } = await sb.auth.signUp({
               email,
               password,
-              options: { data: { full_name: fullName } }
+              options: { data: { full_name: fullName }, emailRedirectTo: window.location.origin + window.location.pathname }
             });
             if (error) throw error;
             if (data.session) {
@@ -1704,6 +1964,8 @@
             comments_count: commentsMap[a.id] || 0
           }));
 
+          document.getElementById("statArticles").textContent = state.articlesCache.length;
+          document.getElementById("statAuthors").textContent = new Set(state.articlesCache.map((a) => a.author_id)).size;
           renderApprovedArticles(state.articlesCache);
           checkUrlArticleParam();
         } catch (err) {
@@ -2044,6 +2306,7 @@
          12. ARTICLE READER, PDF/DOCX PREVIEW, LIKES, COMMENTS, SHARE
          ===================================================================== */
       async function openArticleReader(article) {
+        if (article.file_url && !article.file_url.startsWith(SUPABASE_URL + "/storage/")) article = { ...article, file_url: null };
         state.activeArticle = article;
         const author = article.profiles || {};
         document.getElementById("readerTitle").textContent = article.title;
@@ -2088,6 +2351,22 @@
         `;
 
         openModal("readerModal");
+        const actions = document.getElementById("btnShareLink").parentElement;
+        const addAction = (label, fn) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "btn btn-outline btn-sm"; b.textContent = label;
+          b.addEventListener("click", fn); actions.appendChild(b);
+        };
+        addAction("❝ " + t("cite"), async () => {
+          const year = new Date(article.created_at).getFullYear();
+          const text = `${author.full_name || "Unknown"} (${year}). ${article.title}. Academic Journal, Faculty of Public Administration and Policy, Kandahar University. ${shareUrl}`;
+          try { await navigator.clipboard.writeText(text); toast(t("citeCopied")); } catch { prompt(t("cite"), text); }
+        });
+        addAction("🖨 " + t("print"), () => window.print());
+        if (article.article_type === "text" && article.content) {
+          const minutes = Math.max(1, Math.ceil(article.content.trim().split(/\s+/).length / 200));
+          document.querySelector("#readerBody .author-date").append(` · ${minutes} ${t("minRead")}`);
+        }
 
         document.getElementById("btnShareLink").addEventListener("click", async () => {
           try {
@@ -2118,7 +2397,11 @@
           const result = await window.mammoth.convertToHtml({ arrayBuffer });
           // Sanitize basic script tags just in case before injecting mammoth HTML
           const safeHtml = result.value.replace(/<script[\s\S]*?<\/script>/gi, "");
-          box.innerHTML = safeHtml || "Document is empty.";
+          const doc = new DOMParser().parseFromString(safeHtml, "text/html");
+          doc.querySelectorAll("a[href]").forEach((a) => {
+            if (!/^(https?:|mailto:|#)/i.test(a.getAttribute("href").trim())) a.removeAttribute("href");
+          });
+          box.innerHTML = doc.body.innerHTML || "Document is empty.";
         } catch (err) {
           box.innerHTML = `<div class="alert alert-info">Preview unavailable in this browser (${escapeHtml(err.message)}). Please use the Download button above to view the DOCX file.</div>`;
         }
@@ -2310,6 +2593,7 @@
         applyTheme(state.theme);
         applyLanguage(state.lang);
         bindEvents();
+        bindExtras();
         await refreshSessionAndProfile();
         await loadApprovedArticles();
       }
