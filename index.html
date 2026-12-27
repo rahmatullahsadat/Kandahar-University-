@@ -8,7 +8,7 @@
   <!-- Fonts: Inter, Playfair Display, Noto Naskh Arabic, Amiri -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Supabase JS v2 SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -818,6 +818,99 @@
     }
     @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
     @media print{body>*:not(#readerModal){display:none!important}#readerModal{position:static;background:none}.modal{max-height:none;box-shadow:none}#readerModal button,#commentForm{display:none!important}}
+
+    /* ===== v3 ===== */
+    html[lang="fa"] body,html[lang="fa"] body :is(h1,h2,h3,h4,p,span,button,input,textarea,select,label,a,li,td,th,div,strong,small){font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif}
+    html[lang="fa"] body{line-height:2.3}
+    html[lang="fa"] body :is(h1,h2,h3,h4){line-height:2.2}
+    html[lang="fa"] :is(.btn,.nav-btn,.drawer-item,.ctrl-btn,.badge,.topbar-link){line-height:2.1;padding-top:3px;padding-bottom:5px}
+
+    .drawer{width:min(300px,82vw)}
+    .drawer-head{padding:16px;font-size:.86rem}
+    .drawer-head small{font-size:.74rem}
+    .drawer-head strong{font-weight:600}
+    .drawer-sec{padding:8px 10px}
+    .drawer-label{font-size:.68rem;font-weight:500;letter-spacing:.05em;margin:6px 8px 4px}
+    .drawer-item{font-size:.83rem;font-weight:400;padding:7px 10px;gap:12px;border-radius:8px;border-inline-start:2px solid transparent;text-decoration:none}
+    .drawer-item.active{border-inline-start-color:var(--gold-500);color:var(--heading);font-weight:600}
+    .drawer-item svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+    .drawer .seg{margin-bottom:6px;padding:3px;border-radius:10px}
+    .drawer .seg .ctrl-btn{font-size:.74rem;font-weight:500;padding:5px 2px;border-radius:8px}
+
+    .page{max-width:860px;margin:0 auto}
+    .page h2{margin-top:0}
+    .page h3{color:var(--heading);font-size:1.02rem;margin:22px 0 6px;border-bottom:1px solid var(--border);padding-bottom:5px}
+    .page p,.page li{font-size:.95rem}
+    .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+    .note{font-size:.78rem;color:var(--text-muted)}
+
+    .journal{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+    .journal .articles-grid{grid-template-columns:minmax(0,1fr);counter-reset:art}
+    .journal .article-card{counter-increment:art;border-radius:12px;padding:20px}
+    .journal .article-card::before{top:0;bottom:0;right:auto;width:4px;height:auto}
+    html[dir="rtl"] .journal .article-card::before{right:0;left:auto}
+    .side{display:grid;gap:14px;align-content:start}
+    .side .card{padding:18px;border-radius:12px}
+    .side h4{margin:0 0 8px;color:var(--heading)}
+    .side p{margin:0 0 12px;font-size:.88rem;color:var(--text-muted)}
+    @media(min-width:960px){.journal{grid-template-columns:minmax(0,1fr) 290px}}
+
+    .panel{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius-md);padding:22px;margin-bottom:22px;box-shadow:var(--shadow-sm)}
+    .panel h2{margin:0;color:var(--heading);font-size:1.3rem}
+    .panel>p{margin:2px 0 0;color:var(--text-muted);font-size:.85rem}
+    .panel .facts{margin-bottom:14px}
+    .panel .stat{box-shadow:none}
+    .panel .flex-wrap{margin-top:0}
+    #userPanel,#adminPanel{display:none}
+    body.role-user #userPanel,body.role-admin #adminPanel{display:block}
+    body.role-user #view-home .hero,body.role-admin #view-home .hero,body.role-admin #view-home>.stats{display:none}
+
+    /* administrator console */
+    body.role-admin{--bg:#eef1f5;--bg-alt:#e3e8ef;--surface:#fff;--border:#d5dce6;--text:#152033;--text-muted:#5a677c;--heading:#10264d;--input-bg:#fff;background-image:none}
+    html[data-theme="dark"] body.role-admin{--bg:#0a0f1a;--bg-alt:#18223a;--surface:#111a2c;--border:#253251;--text:#e8edf7;--text-muted:#9aa8c2;--heading:#dbe6ff;--input-bg:#0d1524}
+    body.role-admin .inst-header,body.role-admin .drawer-head{background:linear-gradient(120deg,#0a1530,#1b3566)}
+    body.role-admin footer{background:#0a1530}
+    body.role-admin .nav-btn.active,body.role-admin .btn-primary{background:linear-gradient(135deg,#17315f,#2a539c);color:#fff}
+    body.role-admin .panel{border-top:4px solid #2a539c}
+    body.role-admin .stat b{font-size:2rem}
+    .admin-tag{display:none;font-size:.68rem;border:1px solid #f0d573;color:#f0d573;border-radius:99px;padding:0 9px;margin-top:3px;align-self:flex-start}
+    body.role-admin .admin-tag{display:inline-block}
+    @media(min-width:960px){body.role-admin #view-admin .card{max-width:none}}
+
+    footer .rights{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);direction:ltr;font-family:'Inter',sans-serif;font-size:.8rem;line-height:1.8}
+    footer a{color:#f3dc8a}
+
+    /* ===== v4 ===== */
+    .radio-tabs.kinds{grid-template-columns:repeat(3,1fr)}
+    .kinds .radio-tab{background:none;color:var(--text);font:inherit;font-weight:600}
+    .journal .articles-grid{display:block}
+    .shelf{margin-bottom:26px}
+    .shelf header{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:2px solid var(--border);margin-bottom:12px;padding-bottom:6px}
+    .shelf h4{margin:0;color:var(--heading);font-family:var(--serif);font-size:1.08rem}
+    .shelf h4 small{color:var(--text-muted);font-size:.75rem}
+    .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
+    .book{display:flex;flex-direction:column;gap:8px;aspect-ratio:3/4;padding:12px;border:0;border-inline-start:9px solid rgba(0,0,0,.32);border-radius:4px 10px 10px 4px;color:#fff;font:inherit;text-align:center;cursor:pointer;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.2);background:linear-gradient(150deg,#13604a,#072c20);transition:transform .2s}
+    html[dir="rtl"] .book{border-radius:10px 4px 4px 10px}
+    .book:hover{transform:translateY(-4px)}
+    .book.c1{background:linear-gradient(150deg,#294a86,#101f42)}.book.c2{background:linear-gradient(150deg,#7a2e36,#3c1218)}.book.c3{background:linear-gradient(150deg,#6d551b,#35280a)}.book.c4{background:linear-gradient(150deg,#4b356f,#221637)}.book.c5{background:linear-gradient(150deg,#1d5d6b,#0a2b33)}
+    .book-type{font-size:.62rem;color:#f3dc8a;border-bottom:1px solid rgba(243,220,138,.45);padding-bottom:4px}
+    .book-title{flex:1;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--serif);font-size:.92rem;line-height:1.5;unicode-bidi:plaintext}
+    .book-author{font-size:.7rem;opacity:.9}.book-meta{font-size:.62rem;opacity:.65}
+    .linklike{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--heading);cursor:pointer;text-decoration:underline;text-align:start}
+    .list{display:grid;gap:8px}
+    .row{display:flex;gap:12px;align-items:center;width:100%;padding:11px;background:var(--surface);border:1px solid var(--border);border-radius:14px;color:var(--text);font:inherit;text-align:start;cursor:pointer}
+    .row>span:not(.avatar-md){flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+    .row small{color:var(--text-muted);font-size:.75rem}.row em{font-style:normal}
+    .ticket{margin-bottom:12px}.ticket summary{cursor:pointer}.shot{max-width:100%;margin-top:12px;border-radius:10px;border:1px solid var(--border)}
+    .person{text-align:center}.person .flex-wrap{justify-content:center}
+    .chat-log{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:6px 0}
+    .bubble{align-self:flex-start;max-width:82%;background:var(--bg-alt);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;overflow-wrap:anywhere;unicode-bidi:plaintext}
+    .bubble.me{align-self:flex-end;background:#135a41;color:#fff}
+    .bubble small{font-size:.65rem;opacity:.65}.bubble b{font-size:.72rem}
+    .chat-form{display:flex;gap:8px;margin-top:10px}
+    .drawer.settings-controls{position:static;transform:none!important;visibility:visible;width:auto;box-shadow:none;background:none;overflow:visible}
+    .set-label{font-size:.82rem;font-weight:600;margin:12px 0 6px;color:var(--text-muted)}
+    footer .rights{margin:0;padding:0;border:0}
   </style>
 </head>
 <body>
@@ -827,24 +920,32 @@
   <aside class="drawer" id="drawer" aria-label="Menu">
     <div class="drawer-head" id="drawerUser"></div>
     <div class="drawer-sec">
-          <button type="button" class="drawer-item" data-drawer-view="home"><span aria-hidden="true">🏠</span><span data-i18n="navHome">Home</span></button>
-          <button type="button" class="drawer-item" data-drawer-view="submit"><span aria-hidden="true">✍️</span><span data-i18n="navSubmit">Submit Article</span></button>
-          <button type="button" class="drawer-item" data-drawer-view="my-articles"><span aria-hidden="true">📚</span><span data-i18n="navMyArticles">My Articles</span></button>
-          <button type="button" class="drawer-item" data-drawer-view="about"><span aria-hidden="true">🏛️</span><span data-i18n="navAbout">About the Journal</span></button>
-          <button type="button" class="drawer-item" data-drawer-view="admin" id="drawerAdmin"><span aria-hidden="true">🛡️</span><span data-i18n="navAdmin">Admin Dashboard</span></button>
+      <div class="drawer-label" data-i18n="grpJournal"></div>
+      <button type="button" class="drawer-item" data-drawer-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></svg><span data-i18n="navHome"></span></button>
+      <button type="button" class="drawer-item" data-drawer-view="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6L9 21H3v-6zM12 6l6 6"/></svg><span data-i18n="navSubmit"></span></button>
+      <button type="button" class="drawer-item" data-drawer-view="my-articles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><span data-i18n="navMyArticles"></span></button>
+      <button type="button" class="drawer-item" data-drawer-view="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span data-i18n="navGuide"></span></button>
+      <button type="button" class="drawer-item" data-drawer-view="about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5v.1"/></svg><span data-i18n="navAbout"></span></button>
     </div>
     <div class="drawer-sec">
-          <button type="button" class="drawer-item" data-drawer-view="profile"><span aria-hidden="true">👤</span><span data-i18n="navProfile">Profile</span></button>
-      <button type="button" class="drawer-item" id="drawerPassword"><span aria-hidden="true">🔑</span><span data-i18n="changePassword">Change Password</span></button>
+      <div class="drawer-label" data-i18n="grpInst"></div>
+      <button type="button" class="drawer-item" data-drawer-view="university"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5zM5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg><span data-i18n="instUniversity"></span></button>
+      <button type="button" class="drawer-item" data-drawer-view="faculty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 010 6M17 15c2 .5 4 2 4 5"/></svg><span data-i18n="instFacultyShort"></span></button>
     </div>
     <div class="drawer-sec">
-      <div class="drawer-label" data-i18n="settings">Settings</div>
-      <div class="drawer-label" data-i18n="language">Language</div>
-      <div class="seg"><button type="button" class="ctrl-btn" data-lang="en">EN</button><button type="button" class="ctrl-btn" data-lang="ps">پښتو</button><button type="button" class="ctrl-btn" data-lang="fa">دری</button></div>
-      <div class="drawer-label" data-i18n="appearance">Appearance</div>
-      <div class="seg"><button type="button" class="ctrl-btn" data-theme-btn="light" data-i18n="themeLight">Light</button><button type="button" class="ctrl-btn" data-theme-btn="grey" data-i18n="themeGrey">Grey</button><button type="button" class="ctrl-btn" data-theme-btn="dark" data-i18n="themeDark">Dark</button></div>
-      <div class="drawer-label" data-i18n="textSize">Text size</div>
-      <div class="seg"><button type="button" class="ctrl-btn" data-size-btn="s">A−</button><button type="button" class="ctrl-btn" data-size-btn="m">A</button><button type="button" class="ctrl-btn" data-size-btn="l">A+</button></div>
+      <div class="drawer-label" data-i18n="grpAccount"></div>
+      <button type="button" class="drawer-item" data-drawer-view="admin" id="drawerAdmin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg><span data-i18n="navAdmin"></span></button>
+      <button type="button" class="drawer-item" data-drawer-view="messages" data-auth-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="messages"></span></button>
+      <button type="button" class="drawer-item" data-drawer-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></svg><span data-i18n="settings"></span></button>
+      <button type="button" class="drawer-item" data-drawer-view="members" data-admin-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 010 6M17 15c2 .5 4 2 4 5"/></svg><span data-i18n="members"></span></button>
+      <button type="button" class="drawer-item" data-drawer-view="inbox" data-admin-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 3h4l1-3h5"/></svg><span data-i18n="inbox"></span></button>
+      <button type="button" class="drawer-item" data-drawer-view="monitor" data-super-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6zM12 15a3 3 0 100-6 3 3 0 000 6z"/></svg><span data-i18n="monitor"></span></button>
+      <button type="button" class="drawer-item" data-drawer-view="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span data-i18n="navProfile"></span></button>
+    </div>
+    <div class="drawer-sec">
+      <div class="drawer-label" data-i18n="support"></div>
+      <a class="drawer-item" href="mailto:rahmatullahsadat8521@gmail.com?subject=Support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span data-i18n="supportTeam"></span></a>
+      <button type="button" class="drawer-item" data-drawer-view="feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6L9 21H3v-6z"/></svg><span data-i18n="feedback"></span></button>
     </div>
     <div class="drawer-sec" id="drawerAuth"></div>
   </aside>
@@ -861,6 +962,7 @@
             <div class="brand-hierarchy" data-i18n="instHierarchy">Islamic Emirate of Afghanistan · Ministry of Higher Education</div>
             <h1 class="brand-title display-title" data-i18n="instUniversity">Kandahar University</h1>
             <div class="brand-sub" data-i18n="instFaculty">Faculty of Public Administration and Policy — Academic Journal</div>
+            <span class="admin-tag" data-i18n="adminMode"></span>
           </div>
         </div>
 
@@ -897,6 +999,16 @@
 
     <!-- HOME VIEW -->
     <section id="view-home" class="view active">
+      <div class="panel" id="userPanel">
+        <h2><span data-i18n="welcome"></span> <span class="who"></span></h2><p data-i18n="userHint"></p>
+        <div class="facts"><div class="stat"><b id="uAll">–</b><span data-i18n="uAll"></span></div><div class="stat"><b id="uPending">–</b><span data-i18n="statusPending"></span></div><div class="stat"><b id="uApproved">–</b><span data-i18n="statusApproved"></span></div></div>
+        <div class="flex-wrap"><button type="button" class="btn btn-gold btn-sm" data-goto="submit" data-i18n="heroCtaSubmit"></button><button type="button" class="btn btn-outline btn-sm" data-goto="my-articles" data-i18n="navMyArticles"></button></div>
+      </div>
+      <div class="panel" id="adminPanel">
+        <h2 data-i18n="adminTitle"></h2><p><span data-i18n="welcome"></span> <span class="who"></span></p>
+        <div class="facts"><div class="stat"><b id="aPending">–</b><span data-i18n="statusPending"></span></div><div class="stat"><b id="aApproved">–</b><span data-i18n="statusApproved"></span></div><div class="stat"><b id="aRejected">–</b><span data-i18n="statusRejected"></span></div><div class="stat"><b id="aUsers">–</b><span data-i18n="members"></span></div></div>
+        <div class="flex-wrap"><button type="button" class="btn btn-primary btn-sm" data-goto="admin" data-i18n="review"></button></div>
+      </div>
       <div class="hero">
         <span class="kicker" data-i18n="kicker">Academic Journal</span>
         <h2 class="display-title" data-i18n="heroTitle">Peer-Reviewed Research in Public Administration & Policy</h2>
@@ -914,7 +1026,8 @@
         <div class="stat"><b>3</b><span data-i18n="statLangs">Languages</span></div>
       </div>
 
-      <h3 class="section-title" data-i18n="latest">Latest Research</h3>
+      <div class="journal"><div>
+      <h3 class="section-title" style="margin-top:0" data-i18n="latest">Latest Research</h3>
       <div class="toolbar">
         <div class="search-wrap">
           <input type="search" id="searchInput" class="form-control" data-i18n-placeholder="searchPlaceholder" placeholder="Search approved articles by title or author..." />
@@ -922,27 +1035,17 @@
         <select id="typeFilter" class="form-control" style="width:auto;min-width:150px;">
           <option value="all" data-i18n="filterAll">All Types</option>
           <option value="text" data-i18n="filterText">Text Articles</option>
-          <option value="document" data-i18n="filterDoc">PDF / DOCX</option>
+          <option value="document" data-i18n="filterDoc">PDF / Word</option>
         </select>
         <button type="button" class="btn btn-outline btn-sm" id="btnRefreshFeed" data-i18n="btnRefresh">Refresh</button>
       </div>
 
       <div id="articlesContainer" class="articles-grid"></div>
-      <h3 class="section-title" data-i18n="howTitle">How to publish</h3>
-      <div class="steps">
-        <div class="step"><i><em>1</em></i><h4 data-i18n="step1t"></h4><p data-i18n="step1d"></p></div>
-        <div class="step"><i><em>2</em></i><h4 data-i18n="step2t"></h4><p data-i18n="step2d"></p></div>
-        <div class="step"><i><em>3</em></i><h4 data-i18n="step3t"></h4><p data-i18n="step3d"></p></div>
       </div>
-      <h3 class="section-title" data-i18n="topicsTitle">Research areas</h3>
-      <div class="topics">
-        <span class="topic" data-i18n="topic1"></span>
-        <span class="topic" data-i18n="topic2"></span>
-        <span class="topic" data-i18n="topic3"></span>
-        <span class="topic" data-i18n="topic4"></span>
-        <span class="topic" data-i18n="topic5"></span>
-        <span class="topic" data-i18n="topic6"></span>
-      </div>
+      <aside class="side">
+        <div class="card"><h4 data-i18n="sideAuthors"></h4><p data-i18n="sideAuthorsText"></p><button type="button" class="btn btn-primary btn-sm" data-goto="guide" data-i18n="navGuide"></button></div>
+        <div class="card"><h4 data-i18n="instFacultyShort"></h4><p data-i18n="sideFacultyText"></p><button type="button" class="btn btn-outline btn-sm" data-goto="faculty" data-i18n="heroCtaAbout"></button></div>
+      </aside></div>
     </section>
 
     <!-- SUBMIT ARTICLE VIEW -->
@@ -955,11 +1058,17 @@
 
         <form id="submitArticleForm" class="form-grid">
           <div class="form-group">
-            <label data-i18n="labelArticleType">Submission Type</label>
-            <div class="radio-tabs">
-              <div class="radio-tab active" data-subtype="text" id="tabTypeText" data-i18n="typeText">Text Article</div>
-              <div class="radio-tab" data-subtype="document" id="tabTypeDoc" data-i18n="typeDoc">Document Article (PDF / DOCX)</div>
+            <label data-i18n="labelArticleType"></label>
+            <div class="radio-tabs kinds">
+              <button type="button" class="radio-tab active" data-kind="text" data-i18n="kindText"></button>
+              <button type="button" class="radio-tab" data-kind="pdf">PDF</button>
+              <button type="button" class="radio-tab" data-kind="word">Word</button>
             </div>
+          </div>
+
+          <div class="form-group">
+            <label for="articleCategory" data-i18n="category"></label>
+            <select id="articleCategory" class="form-control" required></select>
           </div>
 
           <div class="form-group">
@@ -978,7 +1087,7 @@
             <div id="selectedFileInfo" class="form-hint"></div>
           </div>
 
-          <div class="form-group">
+          <div class="form-group hidden" id="groupSummary">
             <label for="articleSummary" data-i18n="labelAbstract">Brief Abstract / Summary (optional for document uploads)</label>
             <textarea id="articleSummary" class="form-control" rows="3" style="min-height:90px;"></textarea>
           </div>
@@ -1013,15 +1122,40 @@
         <p data-i18n="aboutMissionText">We publish original research articles, policy briefs, and analytical essays in English, Pashto, and Dari. Topics include public administration, local governance, public finance, administrative ethics, and institutional reform.</p>
         <h3 data-i18n="aboutReviewTitle">Review & Publication Process</h3>
         <p data-i18n="aboutReviewText">Every submitted manuscript enters the system with a pending status. Appointed journal administrators review all text and document submissions (PDF/DOCX up to 15 MB) before approving them for public access.</p>
-        <h3 data-i18n="aboutInstTitle">Institutional Affiliation</h3>
-        <ul>
-          <li data-i18n="instCountry">Islamic Emirate of Afghanistan</li>
-          <li data-i18n="instMinistry">Ministry of Higher Education</li>
-          <li data-i18n="instUniversity">Kandahar University</li>
-          <li data-i18n="instFacultyShort">Faculty of Public Administration and Policy</li>
-        </ul>
       </div>
     </section>
+
+    <section id="view-guide" class="view"><div class="card page" id="pageGuide"></div></section>
+    <section id="view-university" class="view"><div class="card page" id="pageUniversity"></div></section>
+    <section id="view-faculty" class="view"><div class="card page" id="pageFaculty"></div></section>
+
+    <section id="view-settings" class="view"><div class="card page">
+      <h2 class="display-title" data-i18n="settings"></h2>
+      <div class="drawer settings-controls">
+      <div class="set-label" data-i18n="language">Language</div>
+      <div class="seg"><button type="button" class="ctrl-btn" data-lang="en">EN</button><button type="button" class="ctrl-btn" data-lang="ps">پښتو</button><button type="button" class="ctrl-btn" data-lang="fa">دری</button></div>
+      <div class="set-label" data-i18n="appearance">Appearance</div>
+      <div class="seg"><button type="button" class="ctrl-btn" data-theme-btn="light" data-i18n="themeLight">Light</button><button type="button" class="ctrl-btn" data-theme-btn="grey" data-i18n="themeGrey">Grey</button><button type="button" class="ctrl-btn" data-theme-btn="dark" data-i18n="themeDark">Dark</button></div>
+      <div class="set-label" data-i18n="textSize">Text size</div>
+      <div class="seg"><button type="button" class="ctrl-btn" data-size-btn="s">A−</button><button type="button" class="ctrl-btn" data-size-btn="m">A</button><button type="button" class="ctrl-btn" data-size-btn="l">A+</button></div>
+      </div>
+      <div id="passwordBox">
+        <h3 class="section-title" data-i18n="changePassword">Change Password</h3>
+        <form id="passwordForm" class="form-grid">
+          <div class="form-group"><label for="newPassword" data-i18n="newPassword">New password</label><input type="password" id="newPassword" class="form-control" minlength="8" required autocomplete="new-password" /></div>
+          <div class="form-group"><label for="newPassword2" data-i18n="repeatPassword">Repeat password</label><input type="password" id="newPassword2" class="form-control" minlength="8" required autocomplete="new-password" /></div>
+          <div id="passwordFeedback"></div>
+          <div><button type="submit" class="btn btn-primary" data-i18n="changePassword">Change Password</button></div>
+        </form>
+      </div>
+    </div></section>
+    <section id="view-category" class="view"><div class="page" id="box-category"></div></section>
+    <section id="view-feedback" class="view"><div class="page" id="box-feedback"></div></section>
+    <section id="view-inbox" class="view"><div class="page" id="box-inbox"></div></section>
+    <section id="view-members" class="view"><div class="page" id="box-members"></div></section>
+    <section id="view-member" class="view"><div class="page" id="box-member"></div></section>
+    <section id="view-messages" class="view"><div class="page" id="box-messages"></div></section>
+    <section id="view-monitor" class="view"><div class="page" id="box-monitor"></div></section>
 
     <!-- ADMIN DASHBOARD VIEW -->
     <section id="view-admin" class="view">
@@ -1067,6 +1201,12 @@
             <input type="file" id="profileAvatarInput" class="form-control" accept="image/png,image/jpeg,image/webp" />
           </div>
 
+          <div class="form-group">
+            <label for="profileBio" data-i18n="bio"></label>
+            <textarea id="profileBio" class="form-control" rows="4" maxlength="250" style="min-height:90px"></textarea>
+            <div class="form-hint" id="bioCount">0 / 250</div>
+          </div>
+
           <div id="profileFeedback"></div>
 
           <div class="flex-wrap">
@@ -1074,22 +1214,12 @@
             <button type="button" class="btn btn-danger" id="btnLogoutProfile" data-i18n="btnLogout">Logout</button>
           </div>
         </form>
-        <h3 class="section-title" data-i18n="changePassword">Change Password</h3>
-        <form id="passwordForm" class="form-grid">
-          <div class="form-group"><label for="newPassword" data-i18n="newPassword">New password</label><input type="password" id="newPassword" class="form-control" minlength="8" required autocomplete="new-password" /></div>
-          <div class="form-group"><label for="newPassword2" data-i18n="repeatPassword">Repeat password</label><input type="password" id="newPassword2" class="form-control" minlength="8" required autocomplete="new-password" /></div>
-          <div id="passwordFeedback"></div>
-          <div><button type="submit" class="btn btn-primary" data-i18n="changePassword">Change Password</button></div>
-        </form>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      <div><strong data-i18n="instUniversity">Kandahar University</strong> · <span data-i18n="instFacultyShort">Faculty of Public Administration and Policy</span></div>
-      <div class="mt-1" data-i18n="footerCopy">Islamic Emirate of Afghanistan · Ministry of Higher Education · Academic Journal Portal</div>
-    </div>
+    <div class="container"><div class="rights">All Rights Reserved © 2027<br>By Rahmatallah Sadat</div></div>
   </footer>
 
   <!-- Auth Modal -->
@@ -1435,6 +1565,16 @@
       Object.assign(I18N.ps, {"kicker": "علمي مجله", "statArticles": "خپرې شوې مقالې", "statAuthors": "لیکوالان", "statLangs": "ژبې", "latest": "تازه څېړنې", "howTitle": "مقاله څنګه خپره کړو", "step1t": "سپارل", "step1d": "حساب جوړ کړئ او مقاله د متن یا PDF / DOCX په بڼه واستوئ.", "step2t": "کتنه", "step2d": "د مجلې مدیران هره مقاله ګوري.", "step3t": "خپرول", "step3d": "تایید شوې مقالې په کورپاڼه کې ټولو ته ښکاري.", "topicsTitle": "د څېړنې برخې", "topic1": "عامه اداره", "topic2": "ځایي حکومتولي", "topic3": "عامه مالیه", "topic4": "عامه پالیسي", "topic5": "اداري اخلاق", "topic6": "اداري اصلاحات", "settings": "تنظیمات", "language": "ژبه", "appearance": "بڼه", "textSize": "د لیکو اندازه", "changePassword": "پټنوم بدلول", "newPassword": "نوی پټنوم", "repeatPassword": "پټنوم بیا ولیکئ", "guest": "مېلمه", "passwordChanged": "پټنوم بدل شو.", "passwordMismatch": "پټنومونه سره برابر نه دي.", "cite": "حواله", "citeCopied": "حواله کاپي شوه.", "print": "چاپ / PDF", "minRead": "دقیقې لوستل", "errLogin": "ایمیل یا پټنوم غلط دی.", "errExists": "دا ایمیل مخکې ثبت دی. ننوتل وکاروئ.", "errConfirm": "لومړی خپل ایمیل تایید کړئ.", "errRate": "ډېر ایمیلونه ولېږل شول. وروسته بیا هڅه وکړئ."});
       Object.assign(I18N.fa, {"kicker": "مجله علمی", "statArticles": "مقالات نشرشده", "statAuthors": "نویسندگان", "statLangs": "زبان‌ها", "latest": "تازه‌ترین پژوهش‌ها", "howTitle": "روند نشر مقاله", "step1t": "ارسال", "step1d": "حساب بسازید و مقاله را به شکل متن یا PDF / DOCX بفرستید.", "step2t": "بررسی", "step2d": "مدیران مجله هر مقاله را بررسی می‌کنند.", "step3t": "نشر", "step3d": "مقالات تأییدشده در صفحه اصلی برای همه نمایش داده می‌شود.", "topicsTitle": "حوزه‌های پژوهش", "topic1": "اداره عامه", "topic2": "حکومت‌داری محلی", "topic3": "مالیه عامه", "topic4": "پالیسی عامه", "topic5": "اخلاق اداری", "topic6": "اصلاحات اداری", "settings": "تنظیمات", "language": "زبان", "appearance": "ظاهر", "textSize": "اندازه متن", "changePassword": "تغییر رمز عبور", "newPassword": "رمز عبور جدید", "repeatPassword": "تکرار رمز عبور", "guest": "مهمان", "passwordChanged": "رمز عبور تغییر کرد.", "passwordMismatch": "رمزها یکسان نیستند.", "cite": "ارجاع", "citeCopied": "ارجاع کپی شد.", "print": "چاپ / PDF", "minRead": "دقیقه مطالعه", "errLogin": "ایمیل یا رمز عبور نادرست است.", "errExists": "این ایمیل قبلاً ثبت شده است. وارد شوید.", "errConfirm": "ابتدا ایمیل خود را تأیید کنید.", "errRate": "ایمیل‌های زیادی ارسال شد. بعداً دوباره تلاش کنید."});
 
+      Object.assign(I18N.en, {"navGuide": "Author Guide", "grpJournal": "Journal", "grpInst": "Institution", "grpAccount": "Account", "contact": "Contact us", "sendMail": "Send an email", "adminMode": "Administrator", "welcome": "Welcome,", "userHint": "Here is where your articles stand.", "uAll": "All my articles", "members": "Registered members", "review": "Review submissions", "sideAuthors": "For authors", "sideAuthorsText": "Read the guide before you send your work. It saves time for you and for us.", "sideFacultyText": "Vision, mission and goals of the faculty.", "sideContact": "For questions about the journal, write to us."});
+      Object.assign(I18N.ps, {"navGuide": "د لیکوالو لارښود", "grpJournal": "مجله", "grpInst": "پوهنتون او پوهنځی", "grpAccount": "حساب", "contact": "اړیکه", "sendMail": "ایمیل واستوئ", "adminMode": "مدیر", "welcome": "ښه راغلاست،", "userHint": "ستاسو د مقالو اوسنی حالت دلته دی.", "uAll": "زما ټولې مقالې", "members": "ثبت شوي غړي", "review": "مقالې وګورئ", "sideAuthors": "لیکوالو ته", "sideAuthorsText": "د مقالې له لېږلو مخکې لارښود ولولئ. ستاسو او زموږ وخت به خوندي شي.", "sideFacultyText": "د پوهنځي لرلید، رسالت او موخې.", "sideContact": "د مجلې په اړه پوښتنه لرئ؟ موږ ته ولیکئ."});
+      Object.assign(I18N.fa, {"navGuide": "رهنمود نویسندگان", "grpJournal": "مجله", "grpInst": "پوهنتون و پوهنځی", "grpAccount": "حساب", "contact": "تماس با ما", "sendMail": "ارسال ایمیل", "adminMode": "مدیر", "welcome": "خوش آمدید،", "userHint": "وضعیت فعلی مقالات شما.", "uAll": "همه مقالات من", "members": "اعضای ثبت‌شده", "review": "بررسی مقالات", "sideAuthors": "برای نویسندگان", "sideAuthorsText": "پیش از فرستادن مقاله، رهنمود را بخوانید. در وقت شما و ما صرفه‌جویی می‌شود.", "sideFacultyText": "دیدگاه، مأموریت و اهداف پوهنځی.", "sideContact": "درباره مجله پرسشی دارید؟ برای ما بنویسید."});
+      const PAGES = {"ps": {"guide": "<p>دا پاڼه د هغو کسانو لپاره ده چې غواړي خپله مقاله دلته خپره کړي.</p><h3>څه لیکلی شئ</h3><p>د عامه ادارې، حکومتولۍ، عامه مالیې او پالیسۍ په اړه څېړنیزې او تحلیلي مقالې. په پښتو، دري یا انګلیسي یې لیکلی شئ.</p><h3>د مقالې برخې</h3><ul><li>سرلیک: لنډ او روښانه</li><li>لنډیز: تر ۲۵۰ کلمو</li><li>۳ تر ۵ کلیدي کلمې</li><li>سریزه او د څېړنې پوښتنه</li><li>د څېړنې طریقه</li><li>موندنې او بحث</li><li>پایله او وړاندیزونه</li><li>ماخذونه</li></ul><h3>د لېږلو طریقه</h3><ol><li>نوم لیکنه وکړئ او خپل حساب ته ننوځئ.</li><li>«مقاله واستوئ» کېکاږئ.</li><li>متن ولیکئ، یا PDF / DOCX فایل وټاکئ. فایل باید تر ۱۵ MB زیات نه وي.</li><li>د «زما مقالې» په برخه کې یې حالت وګورئ.</li></ol><h3>امانتداري</h3><ul><li>د بل چا خبره بې له حوالې مه راوړئ.</li><li>معلومات او شمېرې له ځانه مه جوړوئ.</li><li>هغه مقاله مه رالېږئ چې بل ځای خپره شوې وي.</li></ul><h3>پوښتنه لرئ؟</h3><p><a href=\"mailto:rahmatullahsadat8521@gmail.com\">rahmatullahsadat8521@gmail.com</a></p>", "university": "<p>کندهار پوهنتون په ۱۳۶۹ هـ ش (۱۹۹۰) کال کې جوړ شو. د هېواد د جنوب لوېدیځې حوزې مرکزي پوهنتون دی.</p><div class=\"facts\"><div class=\"stat\"><b>۱۲</b><span>پوهنځي</span></div><div class=\"stat\"><b>۵۲</b><span>ډیپارټمنټونه</span></div><div class=\"stat\"><b>~۱۰۰۰۰</b><span>محصلین</span></div><div class=\"stat\"><b>۹۱۵</b><span>استادان، اداري او خدماتي کارکوونکي</span></div><div class=\"stat\"><b>۹۶۴۹</b><span>فارغان (تر ۲۰۲۰)</span></div></div><h3>رئیس</h3><p>الحاج شیخ مولوي محمد عبدالرحمن غزنوي</p><h3>لرلید</h3><p>د معیاري تدریس، باوري څېړنو او اغېزمنو خدمتونو له لارې د هېواد مخکښ او په سیمه کې پېژندل شوی پوهنتون کېدل.</p><h3>پوهنځي</h3><ul><li>طب</li><li>انجنیري</li><li>ښوونه او روزنه</li><li>شرعیات</li><li>اقتصاد</li><li>ژورنالیزم</li><li>حقوق او سیاسي علوم</li><li>عامه اداره او پالیسي</li><li>ژبې او ادبیات</li><li>کمپیوټر ساینس</li><li>فارمسي</li><li>ستوماتولوژي</li></ul><h3>پرمختګونه</h3><ul><li>په ۱۳۹۷ کال کې د پنځو کلونو لومړنی اعتبارلیک</li><li>له ۱۳۹۵ راهیسې د عامې روغتیا ماسټري</li><li>پاچا خان علمي څېړنیز مرکز</li><li>له ۱۱ ادارو سره تړونونه او له ۱۳ پوهنتونونو سره اړیکې</li></ul><p class=\"note\">سرچینه: <a href=\"https://kdru.edu.af\" target=\"_blank\" rel=\"noopener\">kdru.edu.af</a> . ځینې شمېرې زړې کېدای شي. فارغ شوي او اوسني محصلین په جلا ډول نه دي خپاره شوي.</p>", "faculty": "<p>د عامه ادارې او پالیسۍ پوهنځی د کندهار پوهنتون له ۱۲ پوهنځیو څخه یو دی.</p><h3>لرلید</h3><p>د ښو رهبرانو، پالیسي جوړوونکو او مسلکي مدیرانو په روزلو سره د هېواد له غوره پوهنځیو څخه کېدل.</p><h3>رسالت</h3><p>د نوې ټکنالوژۍ او اغېزمنو تدریسي طریقو په مرسته د ځوانانو روزنه، څېړنه او د عامه خدمتونو په ښه کولو کې فعاله ونډه.</p><h3>موخې</h3><ul><li>د رهبرۍ او مدیریت مهارت لرونکو ځوانانو روزل</li><li>د ټولنې د ستونزو د حل لپاره څېړنه</li><li>د ښې حکومتولۍ لپاره حکومت ته مشورې</li></ul><h3>رئیس، ډیپارټمنټونه، استادان او محصلین</h3><p>دا معلومات په رسمي ویبسایټ کې خپاره شوي نه وو. د پوهنځي له تایید وروسته به دلته ولیکل شي.</p><p class=\"note\">سرچینه: <a href=\"https://kdru.edu.af\" target=\"_blank\" rel=\"noopener\">kdru.edu.af</a></p>"}, "fa": {"guide": "<p>این صفحه برای کسانی است که می‌خواهند مقاله خود را در اینجا نشر کنند.</p><h3>چه چیزی بنویسید</h3><p>مقالات پژوهشی و تحلیلی درباره اداره عامه، حکومت‌داری، مالیه عامه و پالیسی. به دری، پشتو یا انگلیسی.</p><h3>بخش‌های مقاله</h3><ul><li>عنوان: کوتاه و روشن</li><li>چکیده: تا ۲۵۰ کلمه</li><li>۳ تا ۵ کلیدواژه</li><li>مقدمه و پرسش تحقیق</li><li>روش تحقیق</li><li>یافته‌ها و بحث</li><li>نتیجه و پیشنهادها</li><li>منابع</li></ul><h3>طریقه ارسال</h3><ol><li>ثبت‌نام کنید و وارد حساب خود شوید.</li><li>«ارسال مقاله» را بزنید.</li><li>متن را بنویسید یا فایل PDF / DOCX را انتخاب کنید. حجم فایل از ۱۵ MB بیشتر نباشد.</li><li>وضعیت را در «مقالات من» ببینید.</li></ol><h3>امانت‌داری</h3><ul><li>سخن دیگران را بدون ارجاع نیاورید.</li><li>معلومات و ارقام از خود نسازید.</li><li>مقاله‌ای را که جای دیگر نشر شده، نفرستید.</li></ul><h3>پرسشی دارید؟</h3><p><a href=\"mailto:rahmatullahsadat8521@gmail.com\">rahmatullahsadat8521@gmail.com</a></p>", "university": "<p>پوهنتون کندهار در سال ۱۳۶۹ هـ ش (۱۹۹۰) تأسیس شد و پوهنتون مرکزی حوزه جنوب غرب کشور است.</p><div class=\"facts\"><div class=\"stat\"><b>۱۲</b><span>پوهنځی</span></div><div class=\"stat\"><b>۵۲</b><span>دیپارتمنت</span></div><div class=\"stat\"><b>~۱۰۰۰۰</b><span>محصل</span></div><div class=\"stat\"><b>۹۱۵</b><span>استاد، کارمند اداری و خدماتی</span></div><div class=\"stat\"><b>۹۶۴۹</b><span>فارغ (تا ۲۰۲۰)</span></div></div><h3>رئیس</h3><p>الحاج شیخ مولوی محمد عبدالرحمن غزنوی</p><h3>دیدگاه</h3><p>پوهنتونی پیشگام در کشور و شناخته‌شده در منطقه، با تدریس معیاری، تحقیق معتبر و خدمات مؤثر.</p><h3>پوهنځی‌ها</h3><ul><li>طب</li><li>انجنیری</li><li>تعلیم و تربیه</li><li>شرعیات</li><li>اقتصاد</li><li>ژورنالیزم</li><li>حقوق و علوم سیاسی</li><li>اداره و پالیسی عامه</li><li>زبان و ادبیات</li><li>کمپیوتر ساینس</li><li>فارمسی</li><li>ستوماتولوژی</li></ul><h3>پیشرفت‌ها</h3><ul><li>نخستین اعتبارنامه پنج‌ساله در سال ۱۳۹۷</li><li>ماستری صحت عامه از سال ۱۳۹۵</li><li>مرکز تحقیقات علمی پاچا خان</li><li>تفاهم‌نامه با ۱۱ نهاد و ارتباط با ۱۳ پوهنتون</li></ul><p class=\"note\">منبع: <a href=\"https://kdru.edu.af\" target=\"_blank\" rel=\"noopener\">kdru.edu.af</a> . برخی ارقام ممکن است قدیمی باشد. شمار فارغان و محصلان فعلی جداگانه نشر نشده است.</p>", "faculty": "<p>پوهنځی اداره و پالیسی عامه یکی از ۱۲ پوهنځی پوهنتون کندهار است.</p><h3>دیدگاه</h3><p>یکی از بهترین پوهنځی‌های کشور با تربیت رهبران خوب، پالیسی‌سازان و مدیران مسلکی.</p><h3>مأموریت</h3><p>آموزش جوانان با تکنالوژی نو و روش‌های مؤثر تدریس، تحقیق و سهم فعال در بهبود خدمات عامه.</p><h3>اهداف</h3><ul><li>تربیت جوانان دارای مهارت رهبری و مدیریت</li><li>تحقیق برای حل مشکلات جامعه</li><li>مشوره‌دهی به حکومت برای حکومت‌داری خوب</li></ul><h3>رئیس، دیپارتمنت‌ها، استادان و محصلان</h3><p>این معلومات در ویبسایت رسمی نشر نشده بود. پس از تأیید پوهنځی در اینجا درج می‌شود.</p><p class=\"note\">منبع: <a href=\"https://kdru.edu.af\" target=\"_blank\" rel=\"noopener\">kdru.edu.af</a></p>"}, "en": {"guide": "<p>This page is for anyone who wants to publish an article here.</p><h3>What you can send</h3><p>Research and analysis on public administration, governance, public finance and policy, in Pashto, Dari or English.</p><h3>Parts of an article</h3><ul><li>A short, clear title</li><li>An abstract of up to 250 words</li><li>3 to 5 keywords</li><li>Introduction and research question</li><li>Method</li><li>Findings and discussion</li><li>Conclusion and recommendations</li><li>References</li></ul><h3>How to send it</h3><ol><li>Register and log in.</li><li>Press “Submit Article”.</li><li>Type the text, or choose a PDF / DOCX file of up to 15 MB.</li><li>Follow its status under “My Articles”.</li></ol><h3>Honest work</h3><ul><li>Cite every idea you take from someone else.</li><li>Never make up data.</li><li>Do not send work already published elsewhere.</li></ul><h3>Questions?</h3><p><a href=\"mailto:rahmatullahsadat8521@gmail.com\">rahmatullahsadat8521@gmail.com</a></p>", "university": "<p>Kandahar University opened in 1990 (1369) and is the central university of the south-western zone.</p><div class=\"facts\"><div class=\"stat\"><b>12</b><span>Faculties</span></div><div class=\"stat\"><b>52</b><span>Departments</span></div><div class=\"stat\"><b>~10,000</b><span>Students</span></div><div class=\"stat\"><b>915</b><span>Teaching, administrative and service staff</span></div><div class=\"stat\"><b>9,649</b><span>Graduates (up to 2020)</span></div></div><h3>Chancellor</h3><p>Alhaj Sheikh Mawlawi Mohammad Abdul Rahman Ghaznavi</p><h3>Vision</h3><p>To lead the country and be known in the region for sound teaching, reliable research and useful service.</p><h3>Faculties</h3><ul><li>Medicine</li><li>Engineering</li><li>Education</li><li>Sharia</li><li>Economics</li><li>Journalism</li><li>Law and Political Science</li><li>Public Administration and Policy</li><li>Languages and Literature</li><li>Computer Science</li><li>Pharmacy</li><li>Stomatology</li></ul><h3>Progress</h3><ul><li>First five-year accreditation in 2018</li><li>Master of Public Health since 2016</li><li>Pacha Khan Research Center</li><li>Agreements with 11 organisations and links with 13 universities</li></ul><p class=\"note\">Source: <a href=\"https://kdru.edu.af\" target=\"_blank\" rel=\"noopener\">kdru.edu.af</a>. Some figures may be out of date. Current student and graduate counts are not published separately.</p>", "faculty": "<p>The Faculty of Public Administration and Policy is one of the 12 faculties of Kandahar University.</p><h3>Vision</h3><p>To be one of the best faculties in the country by developing good leaders, policy makers and professional managers.</p><h3>Mission</h3><p>To train young people with new technology and effective teaching, carry out research and help improve public services.</p><h3>Goals</h3><ul><li>Develop leadership and management skills</li><li>Research the problems of society</li><li>Advise government on good governance</li></ul><h3>Dean, departments, lecturers and students</h3><p>The official website did not publish these. They will be added once the faculty confirms them.</p><p class=\"note\">Source: <a href=\"https://kdru.edu.af\" target=\"_blank\" rel=\"noopener\">kdru.edu.af</a></p>"}};
+
+      Object.assign(I18N.en, {"kindText": "Text", "category": "Category *", "choose": "Choose a category", "filePdf": "PDF file (max 15 MB) *", "fileWord": "Word file, .docx (max 15 MB) *", "readMore": "Read more", "emptyCat": "No articles here yet.", "messages": "Messages", "members": "Members", "inbox": "Feedback inbox", "monitor": "All conversations", "support": "Support", "supportTeam": "Support team", "feedback": "Send feedback", "bio": "About you (up to 250 characters)", "fbIntro": "Tell us what went wrong or what you would like to see.", "fbShot": "Screenshot (optional, max 5 MB)", "fbSend": "Send", "fbThanks": "Thank you. Your feedback was sent.", "fbPrivacy": "Only the administrators can see this. Your name and email are sent with it so they can reply.", "reply": "Reply by email", "viewShot": "View screenshot", "nothing": "Nothing here yet.", "block": "Block", "unblock": "Unblock", "del": "Delete", "confirmDel": "Delete this account and all its articles? This cannot be undone.", "lastLogin": "Last login", "joined": "Joined", "blocked": "Blocked", "published": "Published articles", "send": "Send", "typeMsg": "Write a message…", "chatNotice": "Messages may be reviewed by the journal administration.", "sendMessage": "Send message", "open": "Open", "needSql": "The database is not updated yet. Run upgrade.sql in Supabase."});
+      Object.assign(I18N.ps, {"kindText": "متن", "category": "کټګوري *", "choose": "کټګوري وټاکئ", "filePdf": "PDF فایل (تر ۱۵ MB) *", "fileWord": "Word فایل، .docx (تر ۱۵ MB) *", "readMore": "نور ولولئ", "emptyCat": "دلته لا مقاله نشته.", "messages": "پیغامونه", "members": "غړي", "inbox": "رسېدلي نظرونه", "monitor": "ټولې خبرې اترې", "support": "ملاتړ", "supportTeam": "ملاتړ ډله", "feedback": "نظر ولیکئ", "bio": "ستاسو په اړه (تر ۲۵۰ تورو)", "fbIntro": "ووایئ چې کومه ستونزه وه یا څه غواړئ.", "fbShot": "سکرین شاټ (اختیاري، تر ۵ MB)", "fbSend": "لېږل", "fbThanks": "مننه. ستاسو نظر ورسېد.", "fbPrivacy": "دا یوازې مدیران ویني. ستاسو نوم او ایمیل هم ورسره ځي چې ځواب درکړلای شي.", "reply": "په ایمیل ځواب", "viewShot": "سکرین شاټ وګورئ", "nothing": "دلته لا څه نشته.", "block": "بندول", "unblock": "خلاصول", "del": "ړنګول", "confirmDel": "دا حساب او ټولې مقالې یې ړنګې شي؟ بېرته نه راګرځي.", "lastLogin": "وروستی ننوتل", "joined": "غړی سوی", "blocked": "بند", "published": "خپرې شوې مقالې", "send": "لېږل", "typeMsg": "پیغام ولیکئ…", "chatNotice": "پیغامونه د مجلې د ادارې لخوا کتل کېدای شي.", "sendMessage": "پیغام ولېږئ", "open": "خلاص کړئ", "needSql": "ډېټابېس لا تازه شوی نه دی. په Supabase کې upgrade.sql چلوئ."});
+      Object.assign(I18N.fa, {"kindText": "متن", "category": "کتگوری *", "choose": "کتگوری را انتخاب کنید", "filePdf": "فایل PDF (تا ۱۵ MB) *", "fileWord": "فایل Word، .docx (تا ۱۵ MB) *", "readMore": "بیشتر بخوانید", "emptyCat": "هنوز مقاله‌ای اینجا نیست.", "messages": "پیام‌ها", "members": "اعضا", "inbox": "نظرهای رسیده", "monitor": "همه گفتگوها", "support": "پشتیبانی", "supportTeam": "گروه پشتیبانی", "feedback": "ارسال نظر", "bio": "درباره شما (تا ۲۵۰ حرف)", "fbIntro": "مشکل یا پیشنهاد خود را بنویسید.", "fbShot": "اسکرین‌شات (اختیاری، تا ۵ MB)", "fbSend": "ارسال", "fbThanks": "تشکر. نظر شما رسید.", "fbPrivacy": "فقط مدیران این را می‌بینند. نام و ایمیل شما همراه آن فرستاده می‌شود تا پاسخ دهند.", "reply": "پاسخ با ایمیل", "viewShot": "دیدن اسکرین‌شات", "nothing": "هنوز چیزی نیست.", "block": "مسدود کردن", "unblock": "رفع مسدودیت", "del": "حذف", "confirmDel": "این حساب و همه مقالاتش حذف شود؟ برگشت ندارد.", "lastLogin": "آخرین ورود", "joined": "تاریخ عضویت", "blocked": "مسدود", "published": "مقالات نشرشده", "send": "ارسال", "typeMsg": "پیام بنویسید…", "chatNotice": "پیام‌ها ممکن است توسط اداره مجله بررسی شود.", "sendMessage": "ارسال پیام", "open": "باز کردن", "needSql": "دیتابیس هنوز به‌روز نشده است. upgrade.sql را در Supabase اجرا کنید."});
+      const CATS = [["islamic", "اسلامي", "اسلامی", "Islamic Studies"], ["policy", "عامه پالیسي", "پالیسی عامه", "Public Policy"], ["public-admin", "عامه اداره", "اداره عامه", "Public Administration"], ["development", "انکشاف او مدیریت", "انکشاف و مدیریت", "Development & Management"], ["governance", "حکومت او حکومتولي", "حکومت و حکومت‌داری", "Government & Governance"], ["tax", "مالیات", "مالیات", "Taxation"], ["management", "مدیریت", "مدیریت", "Management"], ["leadership", "رهبري", "رهبری", "Leadership"], ["finance", "عامه مالیه او اقتصاد", "مالیه عامه و اقتصاد", "Public Finance & Economics"], ["law", "حقوق او اداري قانون", "حقوق و قانون اداری", "Law"], ["local", "ځایي ادارې", "اداره محلی", "Local Government"], ["ethics", "اداري اخلاق", "اخلاق اداری", "Administrative Ethics"]];
+
       /* =====================================================================
          3. APPLICATION STATE
          ===================================================================== */
@@ -1560,7 +1700,11 @@
           btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
         });
 
+        renderPages();
         updateAuthUI();
+        fillCategories();
+        setSubmitType(state.submitKind || "text");
+        if (["feedback", "inbox", "members", "member", "messages", "monitor"].includes(state.currentView)) switchView(state.currentView);
         if (state.currentView === "home") renderApprovedArticles(state.articlesCache);
         if (state.currentView === "my-articles") loadMyArticles();
         if (state.currentView === "admin" && isAdmin()) loadAdminArticles();
@@ -1594,11 +1738,13 @@
           btn.classList.toggle("active", btn.getAttribute("data-view") === view);
         });
 
-        if (view === "home") loadApprovedArticles();
+        if (view === "home") { loadApprovedArticles(); applyRole(); }
         if (view === "submit") updateSubmitAuthNotice();
         if (view === "my-articles") loadMyArticles();
         if (view === "admin") loadAdminArticles();
         if (view === "profile") populateProfileView();
+        const page = { category: renderCategory, feedback: renderFeedback, inbox: renderInbox, members: renderMembers, member: renderMember, messages: () => renderChat(), monitor: renderMonitor }[view];
+        if (page) page();
       }
 
       function openModal(id) {
@@ -1640,7 +1786,7 @@
       async function loadUserProfile(user) {
         const { data, error } = await sb
           .from("profiles")
-          .select("id, full_name, email, avatar_url, role, created_at")
+          .select("id, full_name, avatar_url, role, created_at, bio, settings, is_super, is_blocked")
           .eq("id", user.id)
           .maybeSingle();
 
@@ -1662,17 +1808,18 @@
           const { data: inserted, error: insertErr } = await sb
             .from("profiles")
             .insert({ id: user.id, full_name: fallbackName, email: user.email })
-            .select("id, full_name, email, avatar_url, role, created_at")
+            .select("id, full_name, avatar_url, role, created_at, bio, settings, is_super, is_blocked")
             .single();
           if (insertErr) {
             showBanner(explainSupabaseError(insertErr, "Profile Creation"), "warning");
             state.profile = { id: user.id, full_name: fallbackName, email: user.email, role: "user", created_at: user.created_at };
             return;
           }
-          state.profile = inserted;
+          state.profile = { ...inserted, email: user.email };
         } else {
-          state.profile = data;
+          state.profile = { ...data, email: user.email };
         }
+        applySettings();
       }
 
       function renderDrawerUser() {
@@ -1683,12 +1830,13 @@
           <button type="button" id="btnDrawerClose" aria-label="Close">&times;</button>`;
         document.getElementById("btnDrawerClose").addEventListener("click", () => setDrawer(false));
         document.getElementById("drawerAdmin").classList.toggle("hidden", !isAdmin());
-        document.getElementById("drawerPassword").classList.toggle("hidden", !p);
         const box = document.getElementById("drawerAuth");
-        box.innerHTML = p
-          ? `<button type="button" class="drawer-item" data-auth="out">🚪 ${escapeHtml(t("btnLogout"))}</button>`
-          : `<button type="button" class="drawer-item" data-auth="login">🔓 ${escapeHtml(t("btnLogin"))}</button>
-             <button type="button" class="drawer-item" data-auth="register">📝 ${escapeHtml(t("btnRegister"))}</button>`;
+        box.classList.toggle("hidden", !p);
+        box.innerHTML = p ? `<button type="button" class="drawer-item" data-auth="out">⎋ ${escapeHtml(t("btnLogout"))}</button>` : "";
+        document.querySelectorAll("[data-auth-only]").forEach((el) => el.classList.toggle("hidden", !p));
+        document.querySelectorAll("[data-admin-only]").forEach((el) => el.classList.toggle("hidden", !isAdmin()));
+        document.querySelectorAll("[data-super-only]").forEach((el) => el.classList.toggle("hidden", !(p && state.profile.is_super)));
+        document.getElementById("passwordBox").classList.toggle("hidden", !p);
         box.querySelectorAll("[data-auth]").forEach((b) => b.addEventListener("click", () => {
           setDrawer(false);
           if (b.dataset.auth === "out") handleLogout(); else openAuthModal(b.dataset.auth);
@@ -1717,11 +1865,7 @@
           switchView(view);
         };
         document.querySelectorAll("[data-drawer-view]").forEach((b) => b.addEventListener("click", () => go(b.dataset.drawerView)));
-        document.getElementById("drawerPassword").addEventListener("click", () => {
-          go("profile");
-          document.getElementById("passwordForm").scrollIntoView();
-        });
-        document.querySelectorAll("[data-size-btn]").forEach((b) => b.addEventListener("click", () => applySize(b.dataset.sizeBtn)));
+        document.querySelectorAll("[data-size-btn]").forEach((b) => b.addEventListener("click", () => { applySize(b.dataset.sizeBtn); saveSettings(); }));
         applySize(localStorage.getItem("ku_journal_size"));
 
         document.getElementById("passwordForm").addEventListener("submit", async (e) => {
@@ -1753,8 +1897,44 @@
         new MutationObserver(label).observe(document.querySelector("main"), { childList: true, subtree: true });
       }
 
+      function renderPages() {
+        const p = PAGES[state.lang] || PAGES.en;
+        [["pageGuide", "guide", "navGuide"], ["pageUniversity", "university", "instUniversity"], ["pageFaculty", "faculty", "instFacultyShort"]]
+          .forEach(([id, key, title]) => {
+            document.getElementById(id).innerHTML = `<h2 class="display-title">${escapeHtml(t(title))}</h2>${p[key]}`;
+          });
+      }
+
+      let roleShown = "";
+      async function applyRole() {
+        const role = !(state.session && state.profile) ? "guest" : isAdmin() ? "admin" : "user";
+        document.body.classList.remove("role-guest", "role-user", "role-admin");
+        document.body.classList.add("role-" + role);
+        if (role === "guest") {
+          if (roleShown === "admin" && state.currentView === "admin") switchView("home");
+          roleShown = role;
+          return;
+        }
+        roleShown = role;
+        document.querySelectorAll(".who").forEach((el) => { el.textContent = state.profile.full_name; });
+        const set = (id, n) => { document.getElementById(id).textContent = n; };
+        let q = sb.from("articles").select("status");
+        if (role === "user") q = q.eq("author_id", state.session.user.id);
+        const { data, error } = await q;
+        if (!error && data) {
+          const count = (s) => data.filter((a) => a.status === s).length;
+          if (role === "user") { set("uAll", data.length); set("uPending", count("pending")); set("uApproved", count("approved")); }
+          else { set("aPending", count("pending")); set("aApproved", count("approved")); set("aRejected", count("rejected")); }
+        }
+        if (role === "admin") {
+          const res = await sb.from("profiles").select("id", { count: "exact", head: true });
+          if (!res.error && res.count != null) set("aUsers", res.count);
+        }
+      }
+
       function updateAuthUI() {
         renderDrawerUser();
+        applyRole();
         const navAuth = document.getElementById("navAuth");
         const navAdminBtn = document.getElementById("navAdminBtn");
         const navProfileBtn = document.getElementById("navProfileBtn");
@@ -1854,6 +2034,8 @@
           return;
         }
         document.getElementById("profileFullName").value = state.profile.full_name || "";
+        document.getElementById("profileBio").value = state.profile.bio || "";
+        document.getElementById("bioCount").textContent = `${(state.profile.bio || "").length} / 250`;
         document.getElementById("profileDisplayName").textContent = state.profile.full_name || "—";
         document.getElementById("profileDisplayEmail").textContent = state.profile.email || "—";
         document.getElementById("profileDisplayMeta").textContent =
@@ -1893,13 +2075,13 @@
 
           const { data, error } = await sb
             .from("profiles")
-            .update({ full_name: newName, avatar_url: avatarUrl, updated_at: new Date().toISOString() })
+            .update({ full_name: newName, bio: document.getElementById("profileBio").value.trim(), avatar_url: avatarUrl, updated_at: new Date().toISOString() })
             .eq("id", state.session.user.id)
-            .select("id, full_name, email, avatar_url, role, created_at")
+            .select("id, full_name, avatar_url, role, created_at, bio, settings, is_super, is_blocked")
             .single();
 
           if (error) throw error;
-          state.profile = data;
+          state.profile = { ...data, email: state.session.user.email };
           fileInput.value = "";
           updateAuthUI();
           populateProfileView();
@@ -1924,7 +2106,7 @@
             .from("articles")
             .select(`
               id, title, article_type, content, file_url, file_name, file_mime, file_size,
-              status, created_at, author_id,
+              status, created_at, author_id, category,
               profiles:author_id ( id, full_name, avatar_url )
             `)
             .eq("status", "approved")
@@ -1973,58 +2155,50 @@
         }
       }
 
-      function renderApprovedArticles(list) {
-        const container = document.getElementById("articlesContainer");
+      const catName = (id) => { const c = CATS.find((x) => x[0] === id) || CATS[2]; return c[state.lang === "ps" ? 1 : state.lang === "fa" ? 2 : 3]; };
+      const bookHtml = (a) => `
+        <button type="button" class="book c${Math.max(0, CATS.findIndex((c) => c[0] === a.category)) % 6}" data-open-article="${escapeHtml(a.id)}">
+          <span class="book-type">${a.article_type === "text" ? escapeHtml(t("kindText")) : /pdf/i.test(a.file_name || "") ? "PDF" : "Word"}</span>
+          <span class="book-title">${escapeHtml(a.title)}</span>
+          <span class="book-author">${escapeHtml((a.profiles && a.profiles.full_name) || "")}</span>
+          <span class="book-meta">♥ ${a.likes_count || 0} · ✎ ${a.comments_count || 0}</span>
+        </button>`;
+      function bindBooks(box) {
+        box.querySelectorAll("[data-open-article]").forEach((el) => el.addEventListener("click", () => {
+          const art = state.articlesCache.find((x) => x.id === el.dataset.openArticle);
+          if (art) openArticleReader(art);
+        }));
+      }
+      function matching() {
         const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-        const typeFilter = document.getElementById("typeFilter").value;
-
-        const filtered = (list || []).filter((a) => {
-          const matchType = typeFilter === "all" || a.article_type === typeFilter;
-          const authorName = (a.profiles && a.profiles.full_name) || "";
-          const matchQ = !q || a.title.toLowerCase().includes(q) || authorName.toLowerCase().includes(q);
-          return matchType && matchQ;
-        });
-
-        if (filtered.length === 0) {
-          container.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${escapeHtml(t("noArticles"))}</div>`;
-          return;
-        }
-
-        container.innerHTML = filtered.map((a) => {
-          const author = a.profiles || {};
-          const excerpt = a.content ? a.content.slice(0, 180) : (a.file_name || "");
-          return `
-            <article class="article-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                <span class="badge badge-type">${escapeHtml(a.article_type === "document" ? "PDF / DOCX" : "TEXT")}</span>
-                <span class="author-date">${escapeHtml(formatDate(a.created_at))}</span>
-              </div>
-              <h3 class="article-card-title" data-open-article="${escapeHtml(a.id)}">${escapeHtml(a.title)}</h3>
-              <p class="article-excerpt">${escapeHtml(excerpt)}</p>
-              <div class="author-row">
-                ${renderAvatar(author.avatar_url, author.full_name, "avatar-sm")}
-                <div class="author-meta">
-                  <span class="author-name">${escapeHtml(author.full_name || "Unknown Author")}</span>
-                  ${a.file_name ? `<span class="author-date">${escapeHtml(a.file_name)} ${a.file_size ? `(${escapeHtml(formatBytes(a.file_size))})` : ""}</span>` : ""}
-                </div>
-              </div>
-              <div class="card-footer">
-                <div class="stats-row">
-                  <span>&#10084; ${a.likes_count}</span>
-                  <span>&#128172; ${a.comments_count}</span>
-                </div>
-                <button type="button" class="btn btn-primary btn-sm" data-open-article="${escapeHtml(a.id)}">${escapeHtml(t("btnRead"))}</button>
-              </div>
-            </article>
-          `;
-        }).join("");
-
-        container.querySelectorAll("[data-open-article]").forEach((el) => {
-          el.addEventListener("click", () => {
-            const art = state.articlesCache.find((x) => x.id === el.getAttribute("data-open-article"));
-            if (art) openArticleReader(art);
-          });
-        });
+        const type = document.getElementById("typeFilter").value;
+        return state.articlesCache.filter((a) => (type === "all" || a.article_type === type) &&
+          (!q || a.title.toLowerCase().includes(q) || ((a.profiles && a.profiles.full_name) || "").toLowerCase().includes(q)));
+      }
+      function renderApprovedArticles() {
+        const container = document.getElementById("articlesContainer");
+        const list = matching();
+        const searching = document.getElementById("searchInput").value.trim() !== "";
+        container.innerHTML = CATS.map(([id]) => {
+          const inCat = list.filter((a) => (a.category || "public-admin") === id);
+          if (searching && !inCat.length) return "";
+          return `<section class="shelf">
+            <header><h4>${escapeHtml(catName(id))} <small>${inCat.length}</small></h4>
+              ${inCat.length ? `<button type="button" class="btn btn-outline btn-sm" data-cat="${id}">${escapeHtml(t("readMore"))}</button>` : ""}</header>
+            ${inCat.length ? `<div class="books">${(searching ? inCat : inCat.slice(0, 4)).map(bookHtml).join("")}</div>` : `<p class="form-hint">${escapeHtml(t("emptyCat"))}</p>`}
+          </section>`;
+        }).join("") || `<div class="empty-state">${escapeHtml(t("noArticles"))}</div>`;
+        bindBooks(container);
+        container.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => { state.category = b.dataset.cat; switchView("category"); }));
+        if (state.currentView === "category") renderCategory();
+      }
+      function renderCategory() {
+        const box = document.getElementById("box-category");
+        const list = state.articlesCache.filter((a) => (a.category || "public-admin") === state.category);
+        box.innerHTML = `<button type="button" class="btn btn-outline btn-sm" id="catBack">← ${escapeHtml(t("navHome"))}</button>
+          <h2 class="display-title">${escapeHtml(catName(state.category))}</h2><div class="books">${list.map(bookHtml).join("")}</div>`;
+        box.querySelector("#catBack").addEventListener("click", () => switchView("home"));
+        bindBooks(box);
       }
 
       /* =====================================================================
@@ -2044,12 +2218,18 @@
         }
       }
 
-      function setSubmitType(type) {
-        state.submitType = type;
-        document.getElementById("tabTypeText").classList.toggle("active", type === "text");
-        document.getElementById("tabTypeDoc").classList.toggle("active", type === "document");
-        document.getElementById("groupTextContent").classList.toggle("hidden", type !== "text");
-        document.getElementById("groupDocUpload").classList.toggle("hidden", type !== "document");
+      function setSubmitType(kind) {
+        state.submitKind = kind;
+        state.submitType = kind === "text" ? "text" : "document";
+        document.querySelectorAll("[data-kind]").forEach((b) => b.classList.toggle("active", b.dataset.kind === kind));
+        document.getElementById("groupTextContent").classList.toggle("hidden", kind !== "text");
+        document.getElementById("groupDocUpload").classList.toggle("hidden", kind === "text");
+        document.getElementById("groupSummary").classList.toggle("hidden", kind === "text");
+        const input = document.getElementById("articleFile");
+        input.value = "";
+        input.accept = kind === "pdf" ? ".pdf,application/pdf" : ".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+        document.getElementById("selectedFileInfo").textContent = "";
+        document.querySelector('label[for="articleFile"]').textContent = t(kind === "pdf" ? "filePdf" : "fileWord");
       }
 
       async function handleArticleSubmit(e) {
@@ -2079,7 +2259,7 @@
           } else {
             if (!file) throw new Error("Please select a PDF or DOCX file to upload.");
             const ext = (file.name.split(".").pop() || "").toLowerCase();
-            if (!["pdf", "docx"].includes(ext)) throw new Error(t("invalidFileType"));
+            if (ext !== (state.submitKind === "pdf" ? "pdf" : "docx")) throw new Error(t("invalidFileType"));
             if (file.size > 15 * 1024 * 1024) throw new Error(t("fileTooLarge"));
 
             const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
@@ -2104,11 +2284,13 @@
             file_name: fileName,
             file_mime: fileMime,
             file_size: fileSize,
+            category: document.getElementById("articleCategory").value,
             status: "pending"
           });
           if (error) throw error;
 
           document.getElementById("submitArticleForm").reset();
+          setSubmitType("text");
           document.getElementById("selectedFileInfo").textContent = "";
           feedback.innerHTML = `<div class="alert alert-success">Article submitted successfully with status "Pending". It will be published after administrator approval.</div>`;
           toast("Article submitted for review.");
@@ -2132,7 +2314,7 @@
         try {
           const { data, error } = await sb
             .from("articles")
-            .select("id, title, article_type, content, file_url, file_name, file_mime, file_size, status, created_at, author_id")
+            .select("id, title, article_type, content, file_url, file_name, file_mime, file_size, status, created_at, author_id, category")
             .eq("author_id", state.session.user.id)
             .order("created_at", { ascending: false });
           if (error) throw error;
@@ -2198,8 +2380,8 @@
             .from("articles")
             .select(`
               id, title, article_type, content, file_url, file_name, file_mime, file_size,
-              status, created_at, author_id,
-              profiles:author_id ( id, full_name, avatar_url, email )
+              status, created_at, author_id, category,
+              profiles:author_id ( id, full_name, avatar_url )
             `)
             .order("created_at", { ascending: false });
 
@@ -2282,6 +2464,7 @@
             .eq("id", id);
           if (error) throw error;
           toast(`Article marked as ${status}.`);
+          applyRole();
           loadAdminArticles();
           loadApprovedArticles();
         } catch (err) {
@@ -2321,7 +2504,7 @@
             <div class="author-row">
               ${renderAvatar(author.avatar_url, author.full_name, "avatar-md")}
               <div class="author-meta">
-                <span class="author-name">${escapeHtml(author.full_name || "Unknown Author")}</span>
+                <button type="button" class="linklike author-name" data-user="${escapeHtml(article.author_id)}">${escapeHtml(author.full_name || "Unknown Author")}</button>
                 <span class="author-date">${escapeHtml(formatDate(article.created_at))} · <span class="badge badge-${escapeHtml(article.status)}">${escapeHtml(article.status)}</span></span>
               </div>
             </div>
@@ -2465,7 +2648,7 @@
                 ${renderAvatar(u.avatar_url, u.full_name, "avatar-sm")}
                 <div class="comment-body">
                   <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                    <span class="author-name">${escapeHtml(u.full_name || "User")}</span>
+                    <button type="button" class="linklike author-name" data-user="${escapeHtml(c.user_id)}">${escapeHtml(u.full_name || "User")}</button>
                     <span class="author-date">${escapeHtml(formatDate(c.created_at))}</span>
                   </div>
                   <p class="comment-text">${escapeHtml(c.content)}</p>
@@ -2520,10 +2703,10 @@
          ===================================================================== */
       function bindEvents() {
         document.querySelectorAll("[data-lang]").forEach((btn) => {
-          btn.addEventListener("click", () => applyLanguage(btn.getAttribute("data-lang")));
+          btn.addEventListener("click", () => { applyLanguage(btn.getAttribute("data-lang")); saveSettings(); });
         });
         document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
-          btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-btn")));
+          btn.addEventListener("click", () => { applyTheme(btn.getAttribute("data-theme-btn")); saveSettings(); });
         });
         document.querySelectorAll(".nav-btn").forEach((btn) => {
           btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
@@ -2548,8 +2731,6 @@
         document.getElementById("searchInput").addEventListener("input", () => renderApprovedArticles(state.articlesCache));
         document.getElementById("typeFilter").addEventListener("change", () => renderApprovedArticles(state.articlesCache));
 
-        document.getElementById("tabTypeText").addEventListener("click", () => setSubmitType("text"));
-        document.getElementById("tabTypeDoc").addEventListener("click", () => setSubmitType("document"));
         document.getElementById("articleFile").addEventListener("change", (e) => {
           const f = e.target.files[0];
           const info = document.getElementById("selectedFileInfo");
@@ -2589,11 +2770,233 @@
         }
       }
 
+
+      const E = escapeHtml;
+      const empty = (key = "nothing") => `<div class="empty-state">${E(t(key))}</div>`;
+      const dbError = (box, error) => { box.innerHTML = `<div class="alert alert-error">${E(/category|bio|is_super|messages|feedback|admin_members|schema cache/i.test(error.message) ? t("needSql") : explainSupabaseError(error))}</div>`; };
+      function guard(box, ok) {
+        if (ok) return true;
+        box.innerHTML = empty("loginRequired");
+        return false;
+      }
+      function fillCategories() {
+        const sel = document.getElementById("articleCategory");
+        const current = sel.value;
+        sel.innerHTML = `<option value="">${E(t("choose"))}</option>` + CATS.map((c) => `<option value="${c[0]}">${E(catName(c[0]))}</option>`).join("");
+        sel.value = current;
+      }
+
+      function applySettings() {
+        const s = state.profile && state.profile.settings;
+        if (!s || state.settingsFor === state.profile.id) return;
+        state.settingsFor = state.profile.id;
+        if (s.theme) applyTheme(s.theme);
+        if (s.size) applySize(s.size);
+        if (s.lang && s.lang !== state.lang) setTimeout(() => applyLanguage(s.lang), 0);
+      }
+      async function saveSettings() {
+        if (!sb || !state.session || !state.profile) return;
+        const settings = { lang: state.lang, theme: state.theme, size: document.documentElement.dataset.size || "m" };
+        state.profile.settings = settings;
+        await sb.from("profiles").update({ settings }).eq("id", state.session.user.id);
+      }
+
+      function renderFeedback() {
+        const box = document.getElementById("box-feedback");
+        if (!guard(box, state.session)) return;
+        box.innerHTML = `<div class="card"><h2 class="display-title">${E(t("feedback"))}</h2><p>${E(t("fbIntro"))}</p>
+          <form class="form-grid"><textarea class="form-control" maxlength="3000" required></textarea>
+          <div class="form-group"><label>${E(t("fbShot"))}</label><input type="file" class="form-control" accept="image/png,image/jpeg,image/webp"></div>
+          <div class="out"></div>
+          <div><button type="submit" class="btn btn-primary">${E(t("fbSend"))}</button></div></form></div>`;
+        const form = box.querySelector("form");
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const out = form.querySelector(".out"), btn = form.querySelector("button[type=submit]");
+          const message = form.querySelector("textarea").value.trim(), file = form.querySelector("input").files[0];
+          if (!message) return;
+          btn.disabled = true;
+          try {
+            let screenshot_path = null;
+            if (file) {
+              if (file.size > 5 * 1024 * 1024) throw new Error("5 MB");
+              screenshot_path = `${state.session.user.id}/${Date.now()}.${(file.name.split(".").pop() || "png").replace(/\W/g, "")}`;
+              const up = await sb.storage.from("feedback").upload(screenshot_path, file);
+              if (up.error) throw up.error;
+            }
+            const { error } = await sb.from("feedback").insert({ user_id: state.session.user.id, message, screenshot_path });
+            if (error) throw error;
+            form.reset();
+            out.innerHTML = `<div class="alert alert-success">${E(t("fbThanks"))}</div>`;
+          } catch (err) {
+            out.innerHTML = `<div class="alert alert-error">${E(explainSupabaseError(err))}</div>`;
+          } finally { btn.disabled = false; }
+        });
+      }
+
+      async function renderInbox() {
+        const box = document.getElementById("box-inbox");
+        if (!guard(box, isAdmin())) return;
+        const [f, m] = await Promise.all([sb.from("feedback").select("*").order("created_at", { ascending: false }), sb.rpc("admin_members")]);
+        if (f.error || m.error) return dbError(box, f.error || m.error);
+        const who = Object.fromEntries((m.data || []).map((u) => [u.id, u]));
+        box.innerHTML = `<h2 class="display-title">${E(t("inbox"))}</h2>` + ((f.data || []).map((x) => {
+          const u = who[x.user_id] || {};
+          return `<article class="card ticket"><div class="author-row">${renderAvatar(u.avatar_url, u.full_name, "avatar-md")}
+              <div class="author-meta"><span class="author-name">${E(u.full_name || "")}</span><span class="author-date" dir="ltr">${E(u.email || "")}</span><span class="author-date">${E(formatDate(x.created_at))}</span></div></div>
+            <p class="comment-text">${E(x.message)}</p><div class="flex-wrap">
+              <a class="btn btn-primary btn-sm" href="mailto:${E(u.email || "")}?subject=${encodeURIComponent("Kandahar Journal")}">${E(t("reply"))}</a>
+              ${x.screenshot_path ? `<button type="button" class="btn btn-outline btn-sm" data-shot="${E(x.screenshot_path)}">${E(t("viewShot"))}</button>` : ""}</div></article>`;
+        }).join("") || empty());
+        box.querySelectorAll("[data-shot]").forEach((b) => b.addEventListener("click", async () => {
+          const { data, error } = await sb.storage.from("feedback").createSignedUrl(b.dataset.shot, 300);
+          if (error) return toast(error.message, true);
+          const img = document.createElement("img");
+          img.src = data.signedUrl; img.alt = ""; img.className = "shot";
+          b.closest(".ticket").appendChild(img); b.remove();
+        }));
+      }
+
+      async function renderMembers() {
+        const box = document.getElementById("box-members");
+        if (!guard(box, isAdmin())) return;
+        const { data, error } = await sb.rpc("admin_members");
+        if (error) return dbError(box, error);
+        box.innerHTML = `<h2 class="display-title">${E(t("members"))} (${data.length})</h2><input type="search" class="form-control mb-2" placeholder="🔍"><div class="list"></div>`;
+        const draw = (q = "") => {
+          const list = box.querySelector(".list");
+          list.innerHTML = data.filter((u) => `${u.full_name} ${u.email}`.toLowerCase().includes(q)).map((u) => `
+            <button type="button" class="row" data-user="${E(u.id)}">${renderAvatar(u.avatar_url, u.full_name, "avatar-md")}
+              <span><strong>${E(u.full_name || "")}</strong><small dir="ltr">${E(u.email)}</small>
+              <small>${E(t("lastLogin"))}: ${E(formatDate(u.last_sign_in_at))}</small></span>
+              <em>${u.is_blocked ? `<b class="badge badge-rejected">${E(t("blocked"))}</b>` : u.role === "admin" ? `<b class="badge badge-approved">admin</b>` : ""}</em></button>`).join("") || empty();
+        };
+        box.querySelector("input").addEventListener("input", (e) => draw(e.target.value.trim().toLowerCase()));
+        draw();
+      }
+
+      function openUser(id) {
+        closeModal("readerModal");
+        state.memberId = id;
+        switchView("member");
+      }
+      async function renderMember() {
+        const box = document.getElementById("box-member");
+        const id = state.memberId;
+        if (!sb || !id) return;
+        const [p, a] = await Promise.all([
+          sb.from("profiles").select("id, full_name, avatar_url, bio").eq("id", id).maybeSingle(),
+          sb.from("articles").select("id, title").eq("author_id", id).eq("status", "approved").order("created_at", { ascending: false })]);
+        if (p.error) return dbError(box, p.error);
+        if (!p.data) { box.innerHTML = empty(); return; }
+        let admin = null;
+        if (isAdmin()) admin = ((await sb.rpc("admin_members")).data || []).find((u) => u.id === id);
+        const u = p.data, arts = a.data || [], mine = state.session && state.session.user.id === id;
+        const canManage = admin && !mine && !admin.is_super && (admin.role !== "admin" || state.profile.is_super);
+        box.innerHTML = `<div class="card person">${renderAvatar(u.avatar_url, u.full_name, "avatar-lg")}
+          <h2 class="display-title">${E(u.full_name)}</h2><p>${E(u.bio || "")}</p>
+          ${admin ? `<p class="note" dir="ltr">${E(admin.email)}</p><p class="note">${E(t("joined"))}: ${E(formatDate(admin.created_at))} · ${E(t("lastLogin"))}: ${E(formatDate(admin.last_sign_in_at))}</p>` : ""}
+          <div class="flex-wrap">${state.session && !mine ? `<button type="button" class="btn btn-primary btn-sm" data-do="chat">${E(t("sendMessage"))}</button>` : ""}
+          ${canManage ? `<button type="button" class="btn btn-outline btn-sm" data-do="block">${E(t(admin.is_blocked ? "unblock" : "block"))}</button><button type="button" class="btn btn-danger btn-sm" data-do="delete">${E(t("del"))}</button>` : ""}</div></div>
+          <h3 class="section-title">${E(t("published"))} (${arts.length})</h3>
+          <div class="list">${arts.map((x) => `<button type="button" class="row" data-art="${E(x.id)}"><span><strong>${E(x.title)}</strong></span></button>`).join("") || empty()}</div>`;
+        box.querySelectorAll("[data-art]").forEach((b) => b.addEventListener("click", () => {
+          const art = state.articlesCache.find((x) => x.id === b.dataset.art);
+          if (art) openArticleReader(art);
+        }));
+        box.querySelectorAll("[data-do]").forEach((b) => b.addEventListener("click", async () => {
+          const what = b.dataset.do;
+          if (what === "chat") { state.chatWith = id; return switchView("messages"); }
+          if (what === "delete" && !confirm(t("confirmDel"))) return;
+          const res = what === "block"
+            ? await sb.rpc("admin_set_blocked", { target: id, blocked: !admin.is_blocked })
+            : await sb.rpc("admin_delete_user", { target: id });
+          if (res.error) return toast(res.error.message, true);
+          if (what === "delete") { switchView("members"); loadApprovedArticles(); } else renderMember();
+        }));
+      }
+
+      async function namesFor(ids) {
+        if (!ids.length) return {};
+        const { data } = await sb.from("profiles").select("id, full_name, avatar_url").in("id", ids);
+        return Object.fromEntries((data || []).map((u) => [u.id, u]));
+      }
+      const bubbles = (msgs, left, names) => msgs.map((m) => `<div class="bubble ${m.sender_id === left ? "me" : ""}">
+          ${names ? `<b>${E((names[m.sender_id] || {}).full_name || "")}</b>` : ""}<span>${E(m.content)}</span><small>${E(formatDate(m.created_at))}</small></div>`).join("") || empty();
+
+      async function renderChat() {
+        const box = document.getElementById("box-messages");
+        if (!guard(box, state.session)) return;
+        const me = state.session.user.id;
+        const { data, error } = await sb.from("messages").select("*").or(`sender_id.eq.${me},recipient_id.eq.${me}`).order("created_at", { ascending: true }).limit(1000);
+        if (error) return dbError(box, error);
+        const other = (m) => (m.sender_id === me ? m.recipient_id : m.sender_id);
+        const ids = [...new Set([...(data || []).map(other), ...(state.chatWith ? [state.chatWith] : [])])];
+        const names = await namesFor(ids);
+        const head = `<h2 class="display-title">${E(t("messages"))}</h2><p class="note">${E(t("chatNotice"))}</p>`;
+        if (!state.chatWith) {
+          box.innerHTML = head + `<div class="list">${ids.reverse().map((id) => {
+            const u = names[id] || {}, last = data.filter((m) => other(m) === id).pop();
+            return `<button type="button" class="row" data-chat="${E(id)}">${renderAvatar(u.avatar_url, u.full_name, "avatar-md")}<span><strong>${E(u.full_name || "")}</strong><small>${E(last ? last.content.slice(0, 60) : "")}</small></span></button>`;
+          }).join("") || empty()}</div>`;
+          box.querySelectorAll("[data-chat]").forEach((b) => b.addEventListener("click", () => { state.chatWith = b.dataset.chat; renderChat(); }));
+          return;
+        }
+        const u = names[state.chatWith] || {};
+        const thread = data.filter((m) => other(m) === state.chatWith);
+        const old = box.querySelector("form");
+        if (old && old.dataset.with === state.chatWith && old.dataset.lang === state.lang) {
+          const log = box.querySelector(".chat-log");
+          if (+log.dataset.n !== thread.length) { log.innerHTML = bubbles(thread, me); log.dataset.n = thread.length; log.scrollTop = log.scrollHeight; }
+          return;
+        }
+        box.innerHTML = head + `<div class="card"><div class="author-row mb-2"><button type="button" class="btn btn-outline btn-sm" data-back>←</button>${renderAvatar(u.avatar_url, u.full_name, "avatar-sm")}<strong>${E(u.full_name || "")}</strong></div>
+          <div class="chat-log" data-n="${thread.length}">${bubbles(thread, me)}</div>
+          <form class="chat-form" data-with="${E(state.chatWith)}" data-lang="${state.lang}"><input class="form-control" maxlength="2000" required placeholder="${E(t("typeMsg"))}"><button class="btn btn-primary">${E(t("send"))}</button></form></div>`;
+        const log = box.querySelector(".chat-log");
+        log.scrollTop = log.scrollHeight;
+        box.querySelector("[data-back]").addEventListener("click", () => { state.chatWith = null; renderChat(); });
+        box.querySelector("form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const input = e.target.querySelector("input"), content = input.value.trim();
+          if (!content) return;
+          const res = await sb.from("messages").insert({ sender_id: me, recipient_id: state.chatWith, content });
+          if (res.error) return toast(explainSupabaseError(res.error), true);
+          input.value = "";
+          renderChat();
+        });
+      }
+
+      async function renderMonitor() {
+        const box = document.getElementById("box-monitor");
+        if (!guard(box, state.profile && state.profile.is_super)) return;
+        const { data, error } = await sb.from("messages").select("*").order("created_at", { ascending: true }).limit(1000);
+        if (error) return dbError(box, error);
+        const pairs = {};
+        (data || []).forEach((m) => (pairs[[m.sender_id, m.recipient_id].sort().join("|")] ||= []).push(m));
+        const names = await namesFor([...new Set((data || []).flatMap((m) => [m.sender_id, m.recipient_id]))]);
+        const n = (id) => (names[id] || {}).full_name || "";
+        box.innerHTML = `<h2 class="display-title">${E(t("monitor"))}</h2>` + (Object.entries(pairs).map(([key, msgs]) => {
+          const [a, b] = key.split("|");
+          return `<details class="card ticket"><summary><strong>${E(n(a))} ↔ ${E(n(b))}</strong> (${msgs.length})</summary><div class="chat-log">${bubbles(msgs, a, names)}</div></details>`;
+        }).join("") || empty());
+      }
+
+      function bindFeatures() {
+        document.querySelectorAll("[data-kind]").forEach((b) => b.addEventListener("click", () => setSubmitType(b.dataset.kind)));
+        document.getElementById("profileBio").addEventListener("input", (e) => { document.getElementById("bioCount").textContent = `${e.target.value.length} / 250`; });
+        document.addEventListener("click", (e) => { const el = e.target.closest("[data-user]"); if (el) openUser(el.dataset.user); });
+        setInterval(() => { if (state.currentView === "messages" && state.chatWith && !document.hidden) renderChat(); }, 5000);
+        fillCategories();
+        setSubmitType("text");
+      }
+
       async function init() {
         applyTheme(state.theme);
         applyLanguage(state.lang);
         bindEvents();
         bindExtras();
+        bindFeatures();
         await refreshSessionAndProfile();
         await loadApprovedArticles();
       }
