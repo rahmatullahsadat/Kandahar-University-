@@ -939,6 +939,7 @@
       <button type="button" class="drawer-item" data-drawer-view="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></svg><span data-i18n="settings"></span></button>
       <button type="button" class="drawer-item" data-drawer-view="members" data-admin-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 010 6M17 15c2 .5 4 2 4 5"/></svg><span data-i18n="members"></span></button>
       <button type="button" class="drawer-item" data-drawer-view="inbox" data-admin-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 3h4l1-3h5"/></svg><span data-i18n="inbox"></span></button>
+      <button type="button" class="drawer-item" data-drawer-view="visitors" data-super-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="visitors"></span></button>
       <button type="button" class="drawer-item" data-drawer-view="monitor" data-super-only><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6zM12 15a3 3 0 100-6 3 3 0 000 6z"/></svg><span data-i18n="monitor"></span></button>
       <button type="button" class="drawer-item" data-drawer-view="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span data-i18n="navProfile"></span></button>
     </div>
@@ -1155,6 +1156,7 @@
     <section id="view-members" class="view"><div class="page" id="box-members"></div></section>
     <section id="view-member" class="view"><div class="page" id="box-member"></div></section>
     <section id="view-messages" class="view"><div class="page" id="box-messages"></div></section>
+    <section id="view-visitors" class="view"><div class="page" id="box-visitors"></div></section>
     <section id="view-monitor" class="view"><div class="page" id="box-monitor"></div></section>
 
     <!-- ADMIN DASHBOARD VIEW -->
@@ -1573,6 +1575,9 @@
       Object.assign(I18N.en, {"kindText": "Text", "category": "Category *", "choose": "Choose a category", "filePdf": "PDF file (max 15 MB) *", "fileWord": "Word file, .docx (max 15 MB) *", "readMore": "Read more", "emptyCat": "No articles here yet.", "messages": "Messages", "members": "Members", "inbox": "Feedback inbox", "monitor": "All conversations", "support": "Support", "supportTeam": "Support team", "feedback": "Send feedback", "bio": "About you (up to 250 characters)", "fbIntro": "Tell us what went wrong or what you would like to see.", "fbShot": "Screenshot (optional, max 5 MB)", "fbSend": "Send", "fbThanks": "Thank you. Your feedback was sent.", "fbPrivacy": "Only the administrators can see this. Your name and email are sent with it so they can reply.", "reply": "Reply by email", "viewShot": "View screenshot", "nothing": "Nothing here yet.", "block": "Block", "unblock": "Unblock", "del": "Delete", "confirmDel": "Delete this account and all its articles? This cannot be undone.", "lastLogin": "Last login", "joined": "Joined", "blocked": "Blocked", "published": "Published articles", "send": "Send", "typeMsg": "Write a message…", "chatNotice": "Messages may be reviewed by the journal administration.", "sendMessage": "Send message", "open": "Open", "needSql": "The database is not updated yet. Run upgrade.sql in Supabase."});
       Object.assign(I18N.ps, {"kindText": "متن", "category": "کټګوري *", "choose": "کټګوري وټاکئ", "filePdf": "PDF فایل (تر ۱۵ MB) *", "fileWord": "Word فایل، .docx (تر ۱۵ MB) *", "readMore": "نور ولولئ", "emptyCat": "دلته لا مقاله نشته.", "messages": "پیغامونه", "members": "غړي", "inbox": "رسېدلي نظرونه", "monitor": "ټولې خبرې اترې", "support": "ملاتړ", "supportTeam": "ملاتړ ډله", "feedback": "نظر ولیکئ", "bio": "ستاسو په اړه (تر ۲۵۰ تورو)", "fbIntro": "ووایئ چې کومه ستونزه وه یا څه غواړئ.", "fbShot": "سکرین شاټ (اختیاري، تر ۵ MB)", "fbSend": "لېږل", "fbThanks": "مننه. ستاسو نظر ورسېد.", "fbPrivacy": "دا یوازې مدیران ویني. ستاسو نوم او ایمیل هم ورسره ځي چې ځواب درکړلای شي.", "reply": "په ایمیل ځواب", "viewShot": "سکرین شاټ وګورئ", "nothing": "دلته لا څه نشته.", "block": "بندول", "unblock": "خلاصول", "del": "ړنګول", "confirmDel": "دا حساب او ټولې مقالې یې ړنګې شي؟ بېرته نه راګرځي.", "lastLogin": "وروستی ننوتل", "joined": "غړی سوی", "blocked": "بند", "published": "خپرې شوې مقالې", "send": "لېږل", "typeMsg": "پیغام ولیکئ…", "chatNotice": "پیغامونه د مجلې د ادارې لخوا کتل کېدای شي.", "sendMessage": "پیغام ولېږئ", "open": "خلاص کړئ", "needSql": "ډېټابېس لا تازه شوی نه دی. په Supabase کې upgrade.sql چلوئ."});
       Object.assign(I18N.fa, {"kindText": "متن", "category": "کتگوری *", "choose": "کتگوری را انتخاب کنید", "filePdf": "فایل PDF (تا ۱۵ MB) *", "fileWord": "فایل Word، .docx (تا ۱۵ MB) *", "readMore": "بیشتر بخوانید", "emptyCat": "هنوز مقاله‌ای اینجا نیست.", "messages": "پیام‌ها", "members": "اعضا", "inbox": "نظرهای رسیده", "monitor": "همه گفتگوها", "support": "پشتیبانی", "supportTeam": "گروه پشتیبانی", "feedback": "ارسال نظر", "bio": "درباره شما (تا ۲۵۰ حرف)", "fbIntro": "مشکل یا پیشنهاد خود را بنویسید.", "fbShot": "اسکرین‌شات (اختیاری، تا ۵ MB)", "fbSend": "ارسال", "fbThanks": "تشکر. نظر شما رسید.", "fbPrivacy": "فقط مدیران این را می‌بینند. نام و ایمیل شما همراه آن فرستاده می‌شود تا پاسخ دهند.", "reply": "پاسخ با ایمیل", "viewShot": "دیدن اسکرین‌شات", "nothing": "هنوز چیزی نیست.", "block": "مسدود کردن", "unblock": "رفع مسدودیت", "del": "حذف", "confirmDel": "این حساب و همه مقالاتش حذف شود؟ برگشت ندارد.", "lastLogin": "آخرین ورود", "joined": "تاریخ عضویت", "blocked": "مسدود", "published": "مقالات نشرشده", "send": "ارسال", "typeMsg": "پیام بنویسید…", "chatNotice": "پیام‌ها ممکن است توسط اداره مجله بررسی شود.", "sendMessage": "ارسال پیام", "open": "باز کردن", "needSql": "دیتابیس هنوز به‌روز نشده است. upgrade.sql را در Supabase اجرا کنید."});
+      Object.assign(I18N.en, {"visitors": "Site visitors", "guests": "Guests (not logged in)", "visits": "Visits", "views": "Views"});
+      Object.assign(I18N.ps, {"visitors": "د سایټ لیدونکي", "guests": "مېلمانه (نه دي ننوتلي)", "visits": "لیدنې", "views": "کتل شوې"});
+      Object.assign(I18N.fa, {"visitors": "بازدیدکنندگان سایت", "guests": "مهمانان (وارد نشده)", "visits": "بازدیدها", "views": "دیده‌شده"});
       const CATS = [["islamic", "اسلامي", "اسلامی", "Islamic Studies"], ["policy", "عامه پالیسي", "پالیسی عامه", "Public Policy"], ["public-admin", "عامه اداره", "اداره عامه", "Public Administration"], ["development", "انکشاف او مدیریت", "انکشاف و مدیریت", "Development & Management"], ["governance", "حکومت او حکومتولي", "حکومت و حکومت‌داری", "Government & Governance"], ["tax", "مالیات", "مالیات", "Taxation"], ["management", "مدیریت", "مدیریت", "Management"], ["leadership", "رهبري", "رهبری", "Leadership"], ["finance", "عامه مالیه او اقتصاد", "مالیه عامه و اقتصاد", "Public Finance & Economics"], ["law", "حقوق او اداري قانون", "حقوق و قانون اداری", "Law"], ["local", "ځایي ادارې", "اداره محلی", "Local Government"], ["ethics", "اداري اخلاق", "اخلاق اداری", "Administrative Ethics"]];
 
       /* =====================================================================
@@ -1704,7 +1709,7 @@
         updateAuthUI();
         fillCategories();
         setSubmitType(state.submitKind || "text");
-        if (["feedback", "inbox", "members", "member", "messages", "monitor"].includes(state.currentView)) switchView(state.currentView);
+        if (["feedback", "inbox", "members", "member", "messages", "monitor", "visitors"].includes(state.currentView)) switchView(state.currentView);
         if (state.currentView === "home") renderApprovedArticles(state.articlesCache);
         if (state.currentView === "my-articles") loadMyArticles();
         if (state.currentView === "admin" && isAdmin()) loadAdminArticles();
@@ -1723,11 +1728,31 @@
       /* =====================================================================
          6. NAVIGATION & MODALS
          ===================================================================== */
-      function switchView(view) {
+      function remember(view) {
+        const now = history.state || { view: "home" };
+        if (now.overlay) history.replaceState({ view }, "");
+        else if (now.view !== view) history.pushState({ view }, "");
+      }
+      const overlayOpen = () => document.body.classList.contains("drawer-open") || !!document.querySelector(".modal-backdrop.open");
+      function pushOverlay() {
+        if (!(history.state && history.state.overlay)) history.pushState({ view: state.currentView, overlay: true }, "");
+      }
+      // phone Back button: close the menu or window first, then go to the previous page
+      window.addEventListener("popstate", (e) => {
+        const view = (e.state && e.state.view) || "home";
+        const wasOpen = overlayOpen();
+        document.body.classList.remove("drawer-open");
+        document.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+        if (view !== state.currentView) switchView(view, true);
+        else if (!wasOpen && e.state) history.back();
+      });
+
+      function switchView(view, fromBack) {
         if (view === "admin" && !isAdmin()) {
           toast("Administrator access required.", true);
           return;
         }
+        if (!fromBack) remember(view);
         state.currentView = view;
         document.querySelectorAll("[data-drawer-view]").forEach((b) => b.classList.toggle("active", b.dataset.drawerView === view));
         window.scrollTo({ top: 0 });
@@ -1743,12 +1768,13 @@
         if (view === "my-articles") loadMyArticles();
         if (view === "admin") loadAdminArticles();
         if (view === "profile") populateProfileView();
-        const page = { category: renderCategory, feedback: renderFeedback, inbox: renderInbox, members: renderMembers, member: renderMember, messages: () => renderChat(), monitor: renderMonitor }[view];
+        const page = { category: renderCategory, feedback: renderFeedback, inbox: renderInbox, members: renderMembers, member: renderMember, messages: () => renderChat(), monitor: renderMonitor, visitors: renderVisitors }[view];
         if (page) page();
       }
 
       function openModal(id) {
         document.getElementById(id).classList.add("open");
+        pushOverlay();
       }
       function closeModal(id) {
         document.getElementById(id).classList.remove("open");
@@ -1845,6 +1871,7 @@
 
       function setDrawer(open) {
         document.body.classList.toggle("drawer-open", open);
+        if (open) pushOverlay();
         document.getElementById("btnMenu").setAttribute("aria-expanded", String(open));
       }
 
@@ -2007,6 +2034,7 @@
             const { error } = await sb.auth.signInWithPassword({ email, password });
             if (error) throw error;
             toast("Welcome back.");
+            setTimeout(recordVisit, 500);
             closeModal("authModal");
             await refreshSessionAndProfile();
           }
@@ -2019,6 +2047,8 @@
 
       async function handleLogout() {
         if (!sb) return;
+        state.chatWith = null; state.memberId = null; state.chatOwner = null; state.settingsFor = null;
+        ["box-messages", "box-member", "box-members", "box-inbox", "box-monitor", "box-visitors"].forEach((id) => { document.getElementById(id).innerHTML = ""; });
         await sb.auth.signOut();
         state.session = null;
         state.profile = null;
@@ -2148,6 +2178,7 @@
 
           document.getElementById("statArticles").textContent = state.articlesCache.length;
           document.getElementById("statAuthors").textContent = new Set(state.articlesCache.map((a) => a.author_id)).size;
+          await addViewCounts(state.articlesCache);
           renderApprovedArticles(state.articlesCache);
           checkUrlArticleParam();
         } catch (err) {
@@ -2161,7 +2192,7 @@
           <span class="book-type">${a.article_type === "text" ? escapeHtml(t("kindText")) : /pdf/i.test(a.file_name || "") ? "PDF" : "Word"}</span>
           <span class="book-title">${escapeHtml(a.title)}</span>
           <span class="book-author">${escapeHtml((a.profiles && a.profiles.full_name) || "")}</span>
-          <span class="book-meta">♥ ${a.likes_count || 0} · ✎ ${a.comments_count || 0}</span>
+          <span class="book-meta">👁 ${a.views || 0} · ♥ ${a.likes_count || 0} · ✎ ${a.comments_count || 0}</span>
         </button>`;
       function bindBooks(box) {
         box.querySelectorAll("[data-open-article]").forEach((el) => el.addEventListener("click", () => {
@@ -2534,6 +2565,7 @@
         `;
 
         openModal("readerModal");
+        if (article.status === "approved") countView(article);
         const actions = document.getElementById("btnShareLink").parentElement;
         const addAction = (label, fn) => {
           const b = document.createElement("button");
@@ -2928,6 +2960,9 @@
         const box = document.getElementById("box-messages");
         if (!guard(box, state.session)) return;
         const me = state.session.user.id;
+        // never keep another account's open chat, or a chat with yourself
+        if (state.chatOwner !== me) { if (state.chatOwner) state.chatWith = null; state.chatOwner = me; box.innerHTML = ""; }
+        if (state.chatWith === me) { state.chatWith = null; box.innerHTML = ""; }
         const { data, error } = await sb.from("messages").select("*").or(`sender_id.eq.${me},recipient_id.eq.${me}`).order("created_at", { ascending: true }).limit(1000);
         if (error) return dbError(box, error);
         const other = (m) => (m.sender_id === me ? m.recipient_id : m.sender_id);
@@ -2982,6 +3017,56 @@
         }).join("") || empty());
       }
 
+      // random id kept in this browser so a guest is counted once
+      function guestId() {
+        let id = localStorage.getItem("ku_journal_guest");
+        if (!id) {
+          id = "g-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem("ku_journal_guest", id);
+        }
+        return id;
+      }
+      // these fail quietly if upgrade2.sql has not been run yet
+      async function addViewCounts(list) {
+        try {
+          const { data } = await sb.rpc("view_counts");
+          const map = Object.fromEntries((data || []).map((r) => [r.article_id, r.views]));
+          list.forEach((a) => { a.views = Number(map[a.id] || 0); });
+        } catch (e) { /* counts are optional */ }
+      }
+      async function countView(article) {
+        try {
+          await sb.rpc("record_view", { article: article.id, guest: guestId() });
+          await addViewCounts([article]);
+          const line = document.querySelector("#readerBody .author-date");
+          if (state.activeArticle && state.activeArticle.id === article.id && line && !line.querySelector(".views")) {
+            const el = document.createElement("span");
+            el.className = "views";
+            el.textContent = ` · 👁 ${article.views} ${t("views")}`;
+            line.appendChild(el);
+          }
+          renderApprovedArticles(state.articlesCache);
+        } catch (e) { /* counting is optional */ }
+      }
+      function recordVisit() {
+        if (sb) Promise.resolve(sb.rpc("record_visit", { guest: guestId() })).catch(() => {});
+      }
+
+      async function renderVisitors() {
+        const box = document.getElementById("box-visitors");
+        if (!guard(box, state.profile && state.profile.is_super)) return;
+        const { data, error } = await sb.rpc("admin_visitors");
+        if (error) return dbError(box, error);
+        const rows = data || [], members = rows.filter((r) => r.user_id);
+        box.innerHTML = `<h2 class="display-title">${E(t("visitors"))}</h2>
+          <div class="facts"><div class="stat"><b>${members.length}</b><span>${E(t("members"))}</span></div>
+          <div class="stat"><b>${rows.length - members.length}</b><span>${E(t("guests"))}</span></div>
+          <div class="stat"><b>${rows.reduce((n, r) => n + (r.visits || 0), 0)}</b><span>${E(t("visits"))}</span></div></div>
+          <div class="list">${members.map((r) => `<button type="button" class="row" data-user="${E(r.user_id)}">${renderAvatar(r.avatar_url, r.full_name, "avatar-md")}
+            <span><strong>${E(r.full_name || "")}</strong><small dir="ltr">${E(r.email || "")}</small>
+            <small>${E(t("visits"))}: ${r.visits} · ${E(new Date(r.last_seen).toLocaleString(state.lang === "en" ? "en-US" : "fa-AF"))}</small></span></button>`).join("") || empty()}</div>`;
+      }
+
       function bindFeatures() {
         document.querySelectorAll("[data-kind]").forEach((b) => b.addEventListener("click", () => setSubmitType(b.dataset.kind)));
         document.getElementById("profileBio").addEventListener("input", (e) => { document.getElementById("bioCount").textContent = `${e.target.value.length} / 250`; });
@@ -2997,7 +3082,9 @@
         bindEvents();
         bindExtras();
         bindFeatures();
+        history.replaceState({ view: "home" }, "");
         await refreshSessionAndProfile();
+        recordVisit();
         await loadApprovedArticles();
       }
 
